@@ -34,6 +34,7 @@ export const researchConcepts = [
     'NAHS2025', 'yang2021reachability', 'WFML2022', 'yang2022neural', 'bogomolov2022runtime',
   ] },
   { id: 'risk', name: 'Risk & uncertainty', papers: [
+    'Kim26-JEPAShield',
     'Hoxha26-BRACBF', 'Oura26-CausalMDP', 'Wang26-RLRiskCVaR', 'Zhang25', 'Zhao25', 'Wang25',
     'MPPI2024', 'ACC2024', 'black2023safety', 'zhao2023robust', 'hashemi2023risk',
     'yaghoubi2021risk', 'yaghoubi2020risk', 'abbas2014robustness', 'Li26', 'tran2023quantitative',
@@ -44,6 +45,7 @@ export const researchConcepts = [
     'black2023safety', 'yaghoubi2021risk', 'majd2021safe', 'yaghoubi2020risk',
   ] },
   { id: 'planning', name: 'Motion planning & control', papers: [
+    'Yuceel26-DFLAT', 'Kim26-JEPAShield',
     'Kim25-SafeMPD', 'IROS2025', 'Zhao26-STLMPPI', 'Majd25', 'Parwana25', 'TSA2024', 'MPPI2024',
     'ICRA2024', 'Wang25', 'majd2021safe', 'hoxha2016planning', 'nguyen2018mission', 'watanabe2023timed',
   ] },
@@ -52,15 +54,17 @@ export const researchConcepts = [
     'Zhao25-STLGO', 'nishitani2023checkmate', 'nguyen2018mission',
   ] },
   { id: 'learning', name: 'Learning-enabled control', papers: [
+    'Kim26-JEPAShield',
     'TCPS2025', 'TCPS2024', 'ADHS2024', 'ICCPS2023', 'hashemi2023risk', 'Wang26-RLRiskCVaR',
     'Li26', 'Tran25-CAV', 'HSCC2025-probstar', 'date2020application', 'Kim25-SafeMPD',
   ] },
   { id: 'simulation', name: 'Simulation & benchmarks', papers: [
+    'Yuceel26-DFLAT', 'Kim26-JEPAShield',
     'Miao26-FalconTrack', 'Miao25-FalconGym', 'AAAIw2024', 'Tuck25', 'date2020application',
     'Khandait26-DiffTilt', 'tuncali2018experience', 'hoxha2014using', 'dokhanchi2018arch', 'dokhanchi2017arch',
   ] },
   { id: 'probstars', name: 'Probabilistic stars', papers: ['tran2023quantitative', 'HSCC2025-probstar', 'Li26', 'Tran25-CAV'] },
-  { id: 'conformal', name: 'Conformal prediction', papers: ['zhao2023robust', 'Zhao25', 'Zhang25'] },
+  { id: 'conformal', name: 'Conformal prediction', papers: ['Kim26-JEPAShield', 'zhao2023robust', 'Zhao25', 'Zhang25'] },
   { id: 'path-integrals', name: 'Path integral control', papers: ['Zhao26-STLMPPI', 'Majd25', 'Parwana25', 'MPPI2024', 'TSA2024'] },
   { id: 'security', name: 'Cyber-physical security', papers: ['ozmen2021discovering'] },
 ];

@@ -8,6 +8,18 @@ interface PaperConnection {
 }
 
 export const paperConnections: PaperConnection[] = [
+  // DFLAT, Table I and “Main Benchmark Results,” evaluates Safe MPD [14] as a baseline.
+  {
+    from: 'Kim25-SafeMPD', to: 'Yuceel26-DFLAT',
+    forward: 'Serves as a baseline for long-horizon tractor-trailer planning',
+    reverse: 'Benchmarks against Safe Model Predictive Diffusion',
+  },
+  // JEPA-Shield, section III-D, adapts the shielded rollout mechanism of reference [14].
+  {
+    from: 'Kim25-SafeMPD', to: 'Kim26-JEPAShield',
+    forward: 'Adapts rollout shielding to conformal motion tubes from a visual world model',
+    reverse: 'Uses the shielded rollout method from Safe Model Predictive Diffusion',
+  },
   // STTT2024, introduction, discussion of preliminary work [5].
   {
     from: 'anderson2023pattern', to: 'STTT2024',
