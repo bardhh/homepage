@@ -18,7 +18,7 @@ export const researchConcepts = [
     'balakrishnan2021percemon', 'bogomolov2022runtime', 'hekmatnejad2020search',
   ] },
   { id: 'perception', name: 'Perception streams', papers: [
-    'anderson2023pattern', 'STTT2024', 'Anderson25-STG', 'Anderson25-LogSTOP', 'Hoxha26-VisionRTM',
+    'anderson2023pattern', 'STTT2024', 'Anderson25-STG', 'Khare26-LogSTOP', 'Hoxha26-VisionRTM',
     'hekmatnejad2022formalizing', 'balakrishnan2021percemon',
   ] },
   { id: 'temporal', name: 'Temporal logic', papers: [
