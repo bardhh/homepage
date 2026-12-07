@@ -182,7 +182,7 @@ export default async function CurriculumVitae() {
           <ResidentList publications={publications} />
         </Section>
 
-        <Section heading="Invited Talks">
+        <Section heading="Invited Talks and Panels">
           <ul className="space-y-2">
             {invitedTalks.map(talk => (
               <Row key={`${talk.year}-${talk.title}`} when={talk.year}>

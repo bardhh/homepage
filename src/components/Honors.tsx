@@ -65,7 +65,7 @@ export const InvitedTalks = () => (
     <section tabIndex={-1} id="talks" className="scroll-mt-24" aria-labelledby="talks-title">
       <div className="flex items-center mb-5">
 
-        <h2 id="talks-title" className="profile-title">Invited Talks</h2>
+        <h2 id="talks-title" className="profile-title">Invited Talks and Panels</h2>
       </div>
       <ul className="space-y-1.5">
         {invitedTalks.map(talk => (

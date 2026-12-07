@@ -20,7 +20,7 @@ const sections = [
   { id: 'mentorship', label: 'Mentorship', icon: <FaUserGraduate /> },
   { id: 'software', label: 'Software', icon: <FaLaptopCode /> },
   { id: 'honors', label: 'Honors', icon: <FaAward /> },
-  { id: 'talks', label: 'Invited Talks', icon: <FaMicrophoneAlt /> },
+  { id: 'talks', label: 'Talks & Panels', icon: <FaMicrophoneAlt /> },
   { id: 'service', label: 'Service', icon: <FaUsers /> },
   { id: 'contact', label: 'Contact', icon: <FaEnvelope /> },
 ];

@@ -89,6 +89,9 @@ export interface Talk {
 }
 
 export const invitedTalks: Talk[] = [
+  { year: '2025', monthDay: 'July 23', title: 'Industry Panel: Formal Methods in the GenAI Era',
+    venue: 'International Conference on Computer Aided Verification (CAV 2025). Panelist for Toyota Research Institute of North America, with Barbara Jobstmann (Cadence Design Systems), Daniel Kroening (Amazon), Felix Klein (QBayLogic), Filip Nikšić (Google) and Mark Santolucito (Ndea). Moderated by Scott Shapiro, Yale Law School',
+    resources: [{ label: 'Program', href: 'https://conferences.i-cav.org/2025/program/#industry-panel' }] },
   { year: '2024', title: 'Future Mobility: Challenges and Recent Developments in V&V', venue: 'Dagstuhl Seminar on Safety Assurance for Autonomous Mobility',
     resources: [
       { label: 'Seminar', href: 'https://www.dagstuhl.de/24071' },
