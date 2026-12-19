@@ -1,0 +1,9 @@
+{
+  "routes": [
+    {
+      "route": "/publications/Anderson25-LogSTOP*",
+      "redirect": "/publications/Khare26-LogSTOP/",
+      "statusCode": 301
+    }
+  ]
+}
