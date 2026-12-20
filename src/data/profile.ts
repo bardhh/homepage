@@ -2,8 +2,7 @@
 // Sources and dates are recorded in docs/superpowers/plans/2026-11-16-ieee-fellow-readiness.md.
 
 export const researchSummaryParagraphs = [
-  'I study how formal requirements can guide the design of autonomous systems and help establish what guarantees an existing system can support.',
-  'Across perception, planning, and control, I develop methods for constructing systems that satisfy a specification and for verifying their behavior under explicit assumptions. Where uncertainty limits those guarantees, I use statistical methods to quantify risk. When testing is the available evidence, I use the requirements to choose experiments that expose weaknesses and inform the next design revision.',
+  'I develop mathematical methods and software for building autonomous systems that behave safely and predictably. My research connects formal verification, machine learning, and control to address a fundamental question: how can we establish that an autonomous system will do what we expect, even under uncertainty?',
 ];
 export const researchSummary = researchSummaryParagraphs.join(' ');
 
