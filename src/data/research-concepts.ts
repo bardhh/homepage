@@ -31,7 +31,7 @@ export const researchConcepts = [
   ] },
   { id: 'reachability', name: 'Neural reachability', papers: [
     'tran2023quantitative', 'HSCC2025-probstar', 'Tran25-CAV', 'Li26', 'tran2023verification',
-    'NAHS2025', 'yang2021reachability', 'WFML2022', 'yang2022neural', 'bogomolov2022runtime',
+    'NAHS2025', 'yang2021reachability', 'Yang21-CNNReach', 'WFML2022', 'yang2022neural', 'bogomolov2022runtime',
   ] },
   { id: 'risk', name: 'Risk & uncertainty', papers: [
     'Kim26-JEPAShield',
