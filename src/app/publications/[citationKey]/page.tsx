@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPublications } from '@/lib/publications';
-import { publicationJsonLd, publicationRecord, publicationVenueName, serializeJsonLd } from '@/lib/publication-utils';
+import { SITE_URL, publicationHostedPdf, publicationIdentifiers, publicationJsonLd, publicationRecord, publicationVenueName, serializeJsonLd } from '@/lib/publication-utils';
 import { researchAreas } from '@/data/research-areas';
 import { patents } from '@/data/patents';
 import { projects } from '@/components/Software';
@@ -42,6 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (volume) citation.citation_volume = volume;
   if (number) citation.citation_issue = number;
   if (publication.doi) citation.citation_doi = publication.doi;
+  if (publication.arxivId) citation.citation_arxiv_id = publication.arxivId;
+  const hostedPdf = publicationHostedPdf(entry);
+  if (hostedPdf) citation.citation_pdf_url = `${SITE_URL}${hostedPdf.path}`;
   const range = pages?.trim().match(/^(\d+)(?:\s*[-–—]+\s*(\d+))?$/);
   if (range && (!range[2] || Number(range[2]) >= Number(range[1]))) {
     citation.citation_firstpage = range[1];
@@ -63,6 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PublicationPage({ params }: Props) {
   const entry = await getPublication(params);
   const publication = publicationRecord(entry);
+  const { doiUrl, arxivUrl } = publicationIdentifiers(entry);
   const relatedGrants = patents.filter(patent => patent.status === 'granted' && patent.related?.includes(entry.citationKey));
   const project = projects.find(project => project.paperKey === entry.citationKey);
   const guide = researchAreas.find(area => area.paper === entry.citationKey);
@@ -100,7 +104,8 @@ export default async function PublicationPage({ params }: Props) {
           <p className="leading-relaxed whitespace-pre-line">{publication.abstract}</p>
         </section>}
         {publication.keywords.length > 0 && <p className="mt-6 text-sm text-slate-600 dark:text-slate-400"><strong>Topics:</strong> {publication.keywords.join('; ')}</p>}
-        {publication.doi && <p className="mt-3 text-sm"><strong>DOI:</strong> {publication.doi}</p>}
+        {publication.doi && <p className="mt-3 text-sm"><strong>DOI:</strong> <a href={doiUrl} className={publicationLinkClass}>{publication.doi}</a></p>}
+        {arxivUrl && <p className="mt-3 text-sm"><strong>arXiv:</strong> <a href={arxivUrl} className={publicationLinkClass}>{publication.arxivId}</a></p>}
         <ConnectedPapers current={entry} />
         <PublicationCitation bibtex={publication.bibtex} paperUrl={publication.url} />
       </article>

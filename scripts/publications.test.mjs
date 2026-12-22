@@ -5,7 +5,7 @@ import ts from 'typescript';
 // Exercise the same pure helpers as the UI, without adding a browser test dependency.
 const source = readFileSync(new URL('../src/lib/publication-utils.ts', import.meta.url), 'utf8');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } });
-const { matchesPublicationSearch, getPublicationType, publicationLinks, readPublicationState, writePublicationState, publicationAuthors, publicationRecord, publicationJsonLd, publicationsMarkdown, serializeJsonLd } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+const { matchesPublicationSearch, getPublicationType, publicationLinks, readPublicationState, writePublicationState, publicationAuthors, publicationRecord, publicationJsonLd, publicationsMarkdown, serializeJsonLd, publicationHostedPdf, publicationBibtex } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 const entry = (entryType, entryTags) => ({ entryType, entryTags, citationKey: 'test' });
 test('preprint venues are not promoted to conferences', () => {
   for (const type of ['article','inproceedings','misc']) assert.equal(getPublicationType(entry(type,{booktitle:'arXiv preprint, 2026'})), 'preprint');
@@ -90,4 +90,20 @@ test('JSON-LD safely embeds bibliography text without closing its script tag', (
   const serialized = serializeJsonLd(data);
   assert.ok(!serialized.includes('<'));
   assert.deepEqual(JSON.parse(serialized), JSON.parse(JSON.stringify(data)));
+});
+
+test('DOIs and arXiv IDs identify papers whose main link is a hosted PDF', () => {
+  const pub = entry('inproceedings', { url: 'papers/example.pdf', doi: '10.1000/xyz', eprint: '2311.17201', abstract: 'Long text.' });
+  assert.equal(publicationLinks(pub).paper, 'https://doi.org/10.1000/xyz');
+  assert.equal(publicationLinks(pub).pdf, 'papers/example.pdf');
+  assert.equal(publicationLinks(entry('article', { url: 'papers/a.pdf', eprint: '2311.17201' })).paper, 'https://arxiv.org/abs/2311.17201');
+  assert.equal(publicationLinks(entry('article', { url: 'https://dl.acm.org/doi/x', eprint: '2311.17201' })).pdf, 'https://arxiv.org/pdf/2311.17201');
+  assert.deepEqual(publicationLinks(entry('article', { eprint: '2311.17201' })), { paper: 'https://arxiv.org/abs/2311.17201', pdf: 'https://arxiv.org/pdf/2311.17201' });
+  assert.deepEqual(publicationJsonLd(pub).sameAs, ['https://doi.org/10.1000/xyz', 'https://arxiv.org/abs/2311.17201']);
+  assert.ok(!publicationBibtex(pub).includes('Long text.'));
+});
+
+test('only hosted PDFs get an address beside the abstract page', () => {
+  assert.deepEqual(publicationHostedPdf(entry('article', { url: 'papers/a.pdf' })), { source: 'papers/a.pdf', path: '/publications/test/test.pdf' });
+  assert.equal(publicationHostedPdf(entry('article', { url: 'https://arxiv.org/abs/2311.17201' })), undefined);
 });

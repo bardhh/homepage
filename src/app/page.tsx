@@ -16,7 +16,12 @@ import Reveal from '@/components/Reveal';
 
 
 export default async function Home() {
-  const publications = await getPublications();
+  // Abstracts belong to the paper pages; sending them all to this page's client components would slow it down.
+  const publications = (await getPublications()).map(({ entryTags, ...entry }) => {
+    const tags = { ...entryTags };
+    delete tags.abstract;
+    return { ...entry, entryTags: tags };
+  });
 
   const softwareNames = Object.fromEntries(projects.map(project => [project.paperKey, project.title.split(':')[0]]));
 

@@ -16,14 +16,27 @@ export function getPublicationType(entry: Publication): 'conference' | 'journal'
   return 'other';
 }
 
+/** Official and preprint addresses that identify the same paper elsewhere. */
+export function publicationIdentifiers(entry: Publication) {
+  const { doi, eprint, url = '' } = entry.entryTags;
+  const arxivId = eprint || url.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/)?.[1];
+  return {
+    doiUrl: doi ? `https://doi.org/${doi}` : undefined,
+    arxivId,
+    arxivUrl: arxivId ? `https://arxiv.org/abs/${arxivId}` : undefined,
+  };
+}
+
 export function publicationLinks(entry: Publication) {
   const url = entry.entryTags.url || '';
   const explicitPdf = entry.entryTags.pdf;
-  if (!url) return { paper: undefined, pdf: explicitPdf };
+  const { doiUrl, arxivUrl } = publicationIdentifiers(entry);
+  const arxivPdf = arxivUrl?.replace('/abs/', '/pdf/');
+  if (!url) return { paper: doiUrl || arxivUrl, pdf: explicitPdf || arxivPdf };
   const arxiv = url.match(/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/([^?#]+?)(?:\.pdf)?(?:[?#].*)?$/);
   if (arxiv) return { paper: `https://arxiv.org/abs/${arxiv[1]}`, pdf: explicitPdf || `https://arxiv.org/pdf/${arxiv[1]}` };
-  if (/\.pdf(?:[?#]|$)/i.test(url)) return { paper: undefined, pdf: explicitPdf || url };
-  return { paper: url, pdf: explicitPdf };
+  if (/\.pdf(?:[?#]|$)/i.test(url)) return { paper: doiUrl || arxivUrl, pdf: explicitPdf || url };
+  return { paper: url, pdf: explicitPdf || arxivPdf };
 }
 
 export const SITE_URL = 'https://www.bhoxha.com';
@@ -86,8 +99,9 @@ export function matchesPublicationSearch(entry: Publication, query: string, soft
 }
 
 export function publicationBibtex(entry: Publication) {
+  // The abstract stays in publications.bib but would swamp a copied citation.
   const fields = Object.entries(entry.entryTags)
-    .filter(([, value]) => value)
+    .filter(([key, value]) => value && key !== 'abstract')
     .map(([key, value]) => `  ${key} = {${value}}`);
   return `@${entry.entryType}{${entry.citationKey},\n${fields.join(',\n')}\n}`;
 }
@@ -113,6 +127,7 @@ export function publicationRecord(entry: Publication) {
     keywords: (tags.keywords || '').split(',').map(keyword => keyword.trim()).filter(Boolean),
     award: tags.award,
     doi: tags.doi,
+    arxivId: publicationIdentifiers(entry).arxivId,
     url: `${SITE_URL}${publicationPath(entry)}`,
     links: {
       paper: absolutePublicationUrl(links.paper),
@@ -125,8 +140,20 @@ export function publicationRecord(entry: Publication) {
   };
 }
 
+/**
+ * Google Scholar only accepts citation_pdf_url for a file beside the abstract page,
+ * so scripts/copy-paper-pdfs.mjs copies each hosted PDF to this address after the build.
+ */
+export function publicationHostedPdf(entry: Publication) {
+  const { pdf } = publicationLinks(entry);
+  if (!pdf || !/^\/?papers\/[^?#]+\.pdf$/i.test(pdf)) return undefined;
+  return { source: pdf.replace(/^\//, ''), path: `${publicationPath(entry)}${entry.citationKey}.pdf` };
+}
+
 export function publicationJsonLd(entry: Publication) {
   const record = publicationRecord(entry);
+  const { doiUrl, arxivUrl } = publicationIdentifiers(entry);
+  const sameAs = [...new Set([record.links.paper, doiUrl, arxivUrl].filter(Boolean))];
   return {
     '@context': 'https://schema.org',
     '@type': 'ScholarlyArticle',
@@ -142,11 +169,12 @@ export function publicationJsonLd(entry: Publication) {
     // Do not manufacture a month/day when the bibliography only supplies a year.
     datePublished: record.year,
     creativeWorkStatus: record.type === 'preprint' ? 'Preprint' : undefined,
+    abstract: record.abstract,
     description: record.abstract,
     keywords: record.keywords,
     isPartOf: record.venue ? { '@type': 'CreativeWork', name: record.venue } : undefined,
-    identifier: record.doi,
-    sameAs: record.links.paper,
+    identifier: doiUrl,
+    sameAs: sameAs.length ? sameAs : undefined,
     encoding: record.links.pdf ? {
       '@type': 'MediaObject', contentUrl: record.links.pdf, encodingFormat: 'application/pdf',
     } : undefined,
@@ -176,6 +204,7 @@ export function publicationsMarkdown(entries: Publication[]) {
       record.keywords.length > 0 && `- Topics: ${record.keywords.map(text).join('; ')}`,
       record.award && `- Award: ${text(record.award)}`,
       record.doi && `- DOI: ${text(record.doi)}`,
+      record.arxivId && `- arXiv: ${record.arxivId}`,
       record.abstract && `\n${text(record.abstract)}`,
     ].filter(line => line !== undefined && line !== false).join('\n');
   }).join('\n\n') + '\n';

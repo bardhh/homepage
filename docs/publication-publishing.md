@@ -40,7 +40,10 @@ already in this bibliography. Prefer `and` for new entries to avoid ambiguity.
 Optional fields `abstract`, `doi`, `keywords`, `award`, `url`, `pdf`, `website`
 (project page or blog post), `code`, and `video` automatically appear in the
 relevant generated views. No abstracts or
-publication dates are inferred. Existing type classification is shared with the
+publication dates are inferred. Always add the author-written `abstract` (Google
+Scholar skips pages without one) and, once published, the publisher `doi`. For an
+arXiv version add `eprint` (the bare ID) and `archiveprefix = {arXiv}`. Keep hosted
+PDFs under 5 MB; the build copies each one beside its paper page for Google Scholar. Existing type classification is shared with the
 homepage: an accepted paper with a named venue keeps its type even if hosted on arXiv.
 For preprints, explicitly use an arXiv/preprint venue until the entry is updated.
 

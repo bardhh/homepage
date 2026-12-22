@@ -5,6 +5,9 @@
   year = {2027},
   url = {https://arxiv.org/abs/2610.20822},
   keywords = {Learning-based Control and Analysis, Testing, Falsification, and Specification},
+  eprint = {2610.20822},
+  archiveprefix = {arXiv},
+  abstract = {Text-to-video models often generate the visual concepts requested in natural language prompts but fail to satisfy their intended ordering, timing, and persistence requirements. We propose representing these requirements as specifications in a formal Temporal Logic, and introduce Temporal Specification Guidance (TSG), a training-free inference-time framework that turns temporal specifications into executable objectives for guiding video generation during sampling. TSG scores traces of visual concept evidence using differentiable quantitative semantics and uses the score's gradients to construct a specification-guided denoising direction. We instantiate this framework with video-text attention traces, efficient differentiable scores for Metric Temporal Logic, and gradient-derived attention biases. This instantiation requires neither an external concept classifier nor backpropagation through the video transformer. Its attention-steered forward pass yields a denoising direction that augments classifier-free guidance (CFG). On a benchmark of 220 prompts spanning 11 categories of temporal constraints, including ordered object entry and state transitions, this instantiation improves specification satisfaction accuracy over CFG by 9.5-20 percentage points across five models, with minimal memory overhead. These results demonstrate the potential of temporal specifications and differentiable satisfaction objectives as a flexible interface for controlling video generation.},
 }
 
 @article{Yuceel26-DFLAT,
@@ -17,6 +20,9 @@
   website = {https://yuceelege.github.io/dflat/},
   video = {https://yuceelege.github.io/dflat/static/videos/dflat-benchmark.mp4},
   keywords = {Optimal Planning and Safe Control, Differential Flatness, Trajectory Optimization, Tractor-Trailer Parking},
+  eprint = {2611.33586},
+  archiveprefix = {arXiv},
+  abstract = {Long-horizon diffusion-based planning for kinodynamically constrained systems requires both scalability and feasibility, yet existing diffusion planners typically sacrifice one for the other. We present DFLAT, a diffusion-based planning algorithm that operates directly on a differentially flat trajectory representation. Instead of diffusing over time-discretized controls, DFLAT denoises a compact set of Hermite curve parameters in the flat-output space, consisting of intermediate waypoints together with the endpoint tangents of each segment. Every denoised sample maps to a dynamically consistent trajectory, so feasibility holds by construction rather than being restored afterward. Experiments on challenging tractor-trailer planning benchmarks show that DFLAT matches or exceeds the success rates of existing baselines at consistently lower planning times, particularly on long-horizon problems requiring multiple forward-reverse maneuvers. In cases where kinodynamic RRT requires over 100 seconds, DFLAT plans in subsecond time, enabling practical deployment.},
 }
 
 @article{Kim26-JEPAShield,
@@ -29,6 +35,9 @@
   website = {https://www.taekyung.me/jepa-shield},
   video = {https://youtu.be/sN2jkkAWP8I},
   keywords = {Optimal Planning and Safe Control, Learning-based Control and Analysis, Risk and Stochasticity, Conformal Prediction, Visual Parking},
+  eprint = {2611.29609},
+  archiveprefix = {arXiv},
+  abstract = {Latent world models enable planning from images, but their predictions do not directly establish whether a robot will satisfy physical constraints. We present JEPA-Shield, which connects a frozen action-conditioned Joint-Embedding Predictive Architecture (JEPA) world model to task-space safety enforcement. Two downstream models predict relative motion from imagined latent rollouts and decode unsafe geometry from the current image. Split conformal prediction turns end-to-end motion-prediction errors into multi-horizon uncertainty tubes. A backup-based shield checks these tubes against physical constraints and screens both candidate trajectories and final proposals in diffusion-inspired sampling-based model predictive control. Under the stated exchangeability and initial-backup assumptions, we establish probabilistic constraint satisfaction at action-block boundaries for a returned plan executed without replanning. We also introduce VParkBench, with geometric car and tractor-trailer parking tasks and a editable photorealistic Gaussian-splatting environment. In closed-loop evaluation, JEPA-Shield achieves success rates of 84.4%, 82.3%, and 99.0%, respectively, with no observed constraint violations. Ablations show complementary benefits from shielding and uncertainty calibration. The results demonstrate the importance of grounding latent world-model predictions in task-space quantities and explicitly accounting for prediction uncertainty in safety-critical planning.},
 }
 
 @inproceedings{Khare26-LogSTOP,
@@ -38,6 +47,9 @@
   year = {2026},
   url = {https://arxiv.org/abs/2510.06512},
   keywords = {Runtime Verification and Monitoring, Learning-based Control and Analysis},
+  eprint = {2510.06512},
+  archiveprefix = {arXiv},
+  abstract = {Neural models such as YOLO and HuBERT detect local properties such as objects ("car") and emotions ("angry") in video frames and audio clips, with scores in [0, 1]. Lifting these scores to temporal properties over sequences enables applications such as query matching (e.g., "does the speaker eventually sound happy in this audio clip?") and ranked retrieval (e.g., "retrieve top 5 videos with a 10 second scene where a car is detected until a pedestrian is detected"). We formalize this problem of assigning Scores for TempOral Properties (STOPs) over sequences, given noisy score predictors for local properties. We propose LogSTOP, a scoring function that efficiently computes scores for temporal properties represented in Linear Temporal Logic. Empirically, LogSTOP with YOLO and HuBERT outperforms Large Vision / Audio Language Models by at least 16% on query matching with temporal properties over objects-in-videos and emotions-in-speech, while matching or improving over temporal-logic baselines. On ranked retrieval with temporal properties over objects and actions in videos, LogSTOP with OWLv2 and SlowR50 improves mean average precision over zero-shot text-to-video retrieval baselines by 28% and 18% respectively.},
 }
 
 @inproceedings{Zhao26-STLMPPI,
@@ -47,6 +59,10 @@
   year = {2026},
   url = {https://arxiv.org/abs/2608.23972},
   keywords = {Optimal Planning and Safe Control, Barrier Function Methods},
+  doi = {10.48550/arXiv.2608.23972},
+  eprint = {2608.23972},
+  archiveprefix = {arXiv},
+  abstract = {Safety-aware motion planning remains a challenge in robotics, especially when missions are time-critical and are under complex specifications. In this paper, we propose safety-aware-stl-mppi, a computationally efficient sampling-based receding-horizon planning framework designed to promote satisfaction of constraints expressed in Signal Temporal Logic (STL). Our approach encodes discrete-time STL formulas into candidate time-varying control barrier functions (CBF), which are integrated into a model predictive path integral (MPPI) controller. Our method inherits the benefits of low computational cost from an efficiently parallelizable sampling based planner and utilizes CBF for constraints expressed in STL. We compare against several MPPI baselines using four artificial Mars Rover planning case studies with a diverse environment and cost setups, where we show our method consistently achieving high safety and efficiency. We show a quadcopter planning experiment with NVIDIA Isaac Lab.},
 }
 
 @inproceedings{Khandait26-DiffTilt,
@@ -56,6 +72,10 @@
   year = {2026},
   url = {https://arxiv.org/abs/2607.23134},
   keywords = {Testing, Falsification, and Specification, Learning-based Control and Analysis, Risk and Stochasticity},
+  doi = {10.1109/tcad.2026.3727365},
+  eprint = {2607.23134},
+  archiveprefix = {arXiv},
+  abstract = {Discovering rare safety-critical failures in autonomous and cyber-physical systems is a fundamental challenge in verification and validation. Existing falsification approaches rely on conditional sampling strategies that factor the joint distribution over environments and system executions, and therefore suffer from multiplicative rarity effects: the simultaneous scarcity of failure-inducing inputs and failure-inducing traces makes exhaustive search prohibitively expensive. This paper develops DiffTilt, a distributional framework that exponentially tilts a diffusion model-induced joint distribution over environments and executions. We show that diffusion-guided sampling admits an exact interpretation as importance sampling in the joint space, where guidance scores induce a KL-optimal reallocation of probability mass towards failure-relevant behaviors. We further show that tilting provably amplifies failure probability and strictly outperforms conditional sampling, which is limited by multiplicative rarity. In this framework, the joint generative model serves as a reusable prior over scenarios and need not faithfully represent the system under test. Expensive system simulations are instead limited to learning a scoring function that characterizes scenario quality, enabling their selective and adaptive use. We study DiffTilt on ARCH-COMP benchmarks, and we propose an additional tractor-trailer benchmark showing the behavior of several approaches when scenario generation is guided by a well-defined specification rather than a reward. The proposed method achieves competitive or improved falsification performance compared to state-of-the-art approaches, with larger gains when specification definition is not limited to STL formulas.},
 }
 
 @inproceedings{Miao26-FalconTrack,
@@ -66,6 +86,10 @@
   url = {https://arxiv.org/abs/2606.29783},
   website = {https://yanmiao2.github.io/falcongym-ecosystem/falcontrack/index.html},
   keywords = {Learning-based Control and Analysis, Autonomous Mobility and Planning},
+  doi = {10.1109/iros61738.2026.11776504},
+  eprint = {2606.29783},
+  archiveprefix = {arXiv},
+  abstract = {Vision-based aerial tracking is critical in GPS-denied environments. Reliable perception for tracking depends on large-scale labeled data, yet most photorealistic datasets rely on heavy manual annotation and are time-consuming to produce. We present FalconTrack, a unified perception-and-tracking framework that (i) leverages a photorealistic editable simulator for automated label generation and (ii) combines multi-head perception with physics-aware tracking for zero-shot sim-to-real transfer. FalconTrack provides an automated labeling pipeline in a Gaussian Splatting simulator that isolates target Gaussians from short object videos and composites them with randomized backgrounds to generate RGB, mask, class, and 6-DoF pose labels, producing about 10k labeled images in under 20 minutes. Using this dataset, we train a multi-head perception module with staged learning and reprojection consistency, and fuse its outputs with class-conditioned dynamics priors in an EKF for tracking. Our perception model outperforms two baselines and reaches 96-100% class accuracy in zero-shot sim-to-real transfer on three geometrically diverse objects and two environments, while maintaining consistent performance in unseen simulated and real scenes. In real hardware closed-loop visual tracking, the onboard system runs at about 25 Hz and achieves 100% success in sim-to-real F1-tenth and gate tracking in five trajectories across two environments, while a mask-centered vision baseline drops to 60% success on F1-tenth during fast out-of-view scenarios.},
 }
 
 @inproceedings{Oura26-CausalMDP,
@@ -76,6 +100,9 @@
   award = {Oral Presentation (Top 2%)},
   url = {https://arxiv.org/abs/2606.29681},
   keywords = {Risk and Stochasticity, Learning-based Control and Analysis, Verification and Reachability},
+  eprint = {2606.29681},
+  archiveprefix = {arXiv},
+  abstract = {Probabilistic model checking for Markov decision processes (MDPs) provides quantitative guarantees, but often offers limited insight into why undesired outcomes occur. Probability-raising (PR) causality addresses this by identifying states whose visitation increases the probability of reaching designated states. Existing PR-cause identification methods, however, use MDP modifications not well-suited for learning: the gap between conditional and unconditional reachability probabilities can be hard to detect from transition samples, and construction requires reachability probabilities of the MDP, which are unavailable when transition probabilities are unknown. We study unknown MDPs and propose a learning approach with probabilistic guarantees for PR-cause identification. Our key ingredient is a restart-based MDP modification that reduces PR-cause checking to two conditional reachability queries without using reachability values of the original MDP. We prove correctness, establish sample-complexity bounds, and develop an anytime learning-and-checking algorithm based on two-sided value iteration that progressively classifies states as causal, non-causal, or undecided. Experiments on two benchmarks demonstrate reliable and fast identification of PR causes.},
 }
 
 @article{Wang26-RLRiskCVaR,
@@ -86,6 +113,10 @@
   url = {https://arxiv.org/abs/2605.21257},
   website = {https://lawliet9666.github.io/rlcvarbf/},
   keywords = {Risk and Stochasticity, Optimal Planning and Safe Control, Learning-based Control and Analysis},
+  doi = {10.1109/lra.2026.3742268},
+  eprint = {2605.21257},
+  archiveprefix = {arXiv},
+  abstract = {Planning through crowded environments under uncertain obstacle motions remains difficult, as stochastic interactions often induce overly conservative behavior or reduced efficiency. To address this challenge, we propose an end-to-end risk adaptation framework for crowd navigation under obstacle-motion uncertainty modeled by a Gaussian mixture model. The framework combines reinforcement learning (RL) with a differentiable quadratic-program safety layer based on Conditional Value-at-Risk (CVaR) barrier functions, jointly learning nominal control input, risk level, and safety margin and enforcing explicit probabilistic safety constraints. This design enables context-aware adaptation, promoting efficient behavior while invoking caution only when necessary. We conduct extensive evaluations in dynamic, uncertain, and crowded environments across varying obstacle densities and robot models, and further assess generalization under three out-of-distribution cases. Comparisons across optimization-based, RL-based, and integrated RL and optimization methods are provided, and the proposed method is shown to deliver the strongest overall performance in safety, efficiency, and generalization under uncertainty.},
 }
 
 @inproceedings{Kim26-PolicyLibraryCBF,
@@ -96,6 +127,10 @@
   url = {https://arxiv.org/abs/2605.16588},
   website = {https://www.taekyung.me/plcbf},
   keywords = {Optimal Planning and Safe Control, Runtime Verification and Monitoring},
+  doi = {10.48550/arXiv.2605.16588},
+  eprint = {2605.16588},
+  archiveprefix = {arXiv},
+  abstract = {Safety-critical autonomy in unstructured environments poses significant challenges for online safety certification under evolving constraints, particularly when a single backup policy is not effective across operating conditions. We propose the Policy Library Control Barrier Function (PL-CBF), a runtime safety filter that evaluates a library of fallback policies via parallel finite-horizon rollouts. Among policies with constraint-satisfying rollouts and feasible CBF constraints, PL-CBF selects the policy maximizing the volume of its admissible control set and solves a single quadratic program to minimally modify the nominal input within that constrained input set. Using a finite-horizon language metric over closed-loop behaviors, we characterize when a finite policy library contains a constraint-satisfying rollout. Five simulation studies cover indoor robot navigation with a double-integrator model (4 states), highway driving under abrupt friction changes with a nonlinear vehicle model (8 states), and quadrotor flight control among dynamic obstacles (12 states), demonstrating improved safety performance compared with the evaluated baselines while maintaining millisecond-scale mean computation times. Hardware experiments on a mobile robot among moving pedestrians and a custom-built quadrotor among dynamic obstacles demonstrate real-time operation of PL-CBF.},
 }
 
 @inproceedings{Hoxha26-VisionRTM,
@@ -105,6 +140,9 @@
   year = {2026},
   url = {https://arxiv.org/abs/2605.13923},
   keywords = {Runtime Verification and Monitoring, Learning-based Control and Analysis},
+  eprint = {2605.13923},
+  archiveprefix = {arXiv},
+  abstract = {We study certified runtime monitoring of past-time signal temporal logic (ptSTL) from visual observations under partial observability. The monitor must infer safety-relevant quantities from images and provide finite-sample guarantees, while being reusable: once trained and calibrated, it should certify any formula in a target fragment without per-formula retraining. For fragments induced by a finite dictionary of temporal atoms, we prove that the semantic basis, the vector of atom robustness scores, is the minimum prediction target within the class of monotone, 1-Lipschitz reusable interfaces: any formula is evaluated by a deterministic decoder derived from the parse tree, and a single conformal calibration pass certifies the entire fragment with no union bound. We also introduce a rolling prediction monitor that predicts only current predicate values and reconstructs temporal history online; this is easier to learn but grows conservative at long horizons. On a pedestrian-crossroad benchmark, rolling achieves tighter certified bounds at short horizons while the semantic-basis monitor is up to 4-times tighter at long horizons. We validate the presented monitors on real-world Waymo driving data, where both monitors satisfy the conformal coverage guarantee empirically.},
 }
 
 @inproceedings{Hoxha26-BRACBF,
@@ -114,6 +152,7 @@
   year = {2026},
   url = {papers/2026-acc-hoxha.pdf},
   keywords = {Risk and Stochasticity, Optimal Planning and Safe Control, Learning-based Control and Analysis},
+  abstract = {We study safety for stochastic systems under sampled-data control and learned dynamics. We develop Bayesian Risk-Aware Control Barrier Functions (RA-CBFs) for discrete time. First, we give two guarantees for barrier crossing over a finite horizon: (i) a time-uniform martingale bound using Ville’s inequality and a predictable variance budget, and (ii) a tighter pathwise bound that recovers the continuous-time RA-CBF margin via DDS time change and the reflection principle. Second, we propagate posterior uncertainty in drift and diffusion into an upper confidence bound (UCB) on the generator and derive a closed-form inter-sample robustness margin. Third, we synthesize a minimally invasive controller via a convex QP that enforces risk and uncertainty thresholds jointly. The result is a high-confidence, finite-horizon safety bound and a practical sampled-data controller that, under the stronger pathwise noise assumption, recovers the continuous-time RA-CBF margin while avoiding supermartingale-based S-CBF conditions.},
 }
 
 @inproceedings{Anderson25-STG,
@@ -123,6 +162,9 @@
   year = {2025},
   url = {https://arxiv.org/pdf/2604.07592},
   keywords = {Runtime Verification and Monitoring, Learning-based Control and Analysis},
+  eprint = {2604.07592},
+  archiveprefix = {arXiv},
+  abstract = {Embodied-AI agents must reason about how objects move and interact in 3-D space over time, yet existing smaller frontier Large Language Models (LLMs) still mis-handle fine-grained spatial relations, metric distances, and temporal orderings. We introduce the general framework Formally Explainable Spatio-Temporal Scenes (FESTS) that injects verifiable spatio-temporal supervision into an LLM by compiling natural-language queries into Spatial Regular Expression (SpRE) – a language combining regular expression syntax with S4u spatial logic and extended here with universal and existential quantification. The pipeline matches each SpRE against any structured video log and exports aligned (query, frames, match, explanation) tuples, enabling unlimited training data without manual labels. Training a 3-billion-parameter model on 27k such tuples boosts frame-level F1 from 48.5% to 87.5%, matching GPT-4.1 on complex spatio-temporal reasoning while remaining two orders of magnitude smaller, and, hence, enabling spatio-temporal intelligence for Video LLM.},
 }
 
 @inproceedings{Kim25-SafeMPD,
@@ -133,6 +175,10 @@
   url = {https://arxiv.org/abs/2512.06261},
   website = {https://www.taekyung.me/safe-mpd},
   keywords = {Optimal Planning and Safe Control, Learning-based Control and Analysis},
+  doi = {10.1109/icra57385.2026.11697214},
+  eprint = {2512.06261},
+  archiveprefix = {arXiv},
+  abstract = {Generating safe, kinodynamically feasible, and optimal trajectories for complex robotic systems is a central challenge in robotics. This paper presents Safe Model Predictive Diffusion (Safe MPD), a training-free diffusion planner that unifies a model-based diffusion framework with a safety shield to generate trajectories that are both kinodynamically feasible and safe by construction. By enforcing feasibility and safety on all samples during the denoising process, our method avoids the common pitfalls of post-processing corrections, such as computational intractability and loss of feasibility. We validate our approach on challenging non-convex planning problems, including kinematic and acceleration-controlled tractor-trailer systems. The results show that it substantially outperforms existing safety strategies in success rate and safety, while achieving sub-second computation times.},
 }
 
 @inproceedings{Miao25-FalconGym,
@@ -143,6 +189,10 @@
   url = {https://arxiv.org/pdf/2510.02248},
   website = {https://yanmiao2.github.io/falcongym-ecosystem/falcongym2/index.html},
   keywords = {Learning-based Control and Analysis, Autonomous Mobility and Planning},
+  doi = {10.1109/icra57385.2026.11696399},
+  eprint = {2510.02248},
+  archiveprefix = {arXiv},
+  abstract = {Visual policy design is crucial for aerial navigation. However, state-of-the-art visual policies often overfit to a single track and their performance degrades when track geometry changes. We develop FalconGym 2.0, a photorealistic simulation framework built on Gaussian Splatting (GSplat) with an Edit API that programmatically generates diverse static and dynamic tracks in milliseconds. Leveraging FalconGym 2.0's editability, we propose a Performance-Guided Refinement (PGR) algorithm, which concentrates visual policy's training on challenging tracks while iteratively improving its performance. Across two case studies (fixed-wing UAVs and quadrotors) with distinct dynamics and environments, we show that a single visual policy trained with PGR in FalconGym 2.0 outperforms state-of-the-art baselines in generalization and robustness: it generalizes to three unseen tracks with 100% success without per-track retraining and maintains higher success rates under gate-pose perturbations. Finally, we demonstrate that the visual policy trained with PGR in FalconGym 2.0 can be zero-shot sim-to-real transferred to a quadrotor hardware, achieving a 98.6% success rate (69 / 70 gates) over 30 trials spanning two three-gate tracks and a moving-gate track.},
 }
 
 @article{Li26,
@@ -152,6 +202,7 @@
   year = {2026},
   url = {https://www.sciencedirect.com/science/article/abs/pii/S1751570X25000494},
   keywords = {Learning-based Control and Analysis, Verification and Reachability},
+  doi = {10.1016/j.nahs.2025.101623},
 }
 
 @inproceedings{Fronda26-Firefly,
@@ -161,6 +212,10 @@
   year = {2025},
   url = {https://arxiv.org/pdf/2508.14381},
   keywords = {Multi-Agent Systems, Optimal Planning and Safe Control},
+  doi = {10.1109/itsc60802.2025.11423744},
+  eprint = {2508.14381},
+  archiveprefix = {arXiv},
+  abstract = {We propose injecting notions of fairness into multi-robot motion planning. When robots have competing interests, it is important to optimize for some kind of fairness in their usage of resources. In this work, we explore how the robots' energy expenditures might be fairly distributed among them, while maintaining mission success. We formulate a distributed fair motion planner and integrate it with safe controllers in a algorithm called FiReFly. For simulated reach-avoid missions, FiReFly produces fairer trajectories and improves mission success rates over a non-fair planner. We find that real-time performance is achievable up to 15 UAVs, and that scaling up to 50 UAVs is possible with trade-offs between runtime and fairness improvements.},
 }
 
 @inproceedings{Fronda26-FairCoPlan,
@@ -170,6 +225,10 @@
   year = {2025},
   url = {https://arxiv.org/pdf/2508.14380},
   keywords = {Multi-Agent Systems, Autonomous Mobility and Planning},
+  doi = {10.1109/itsc60802.2025.11423523},
+  eprint = {2508.14380},
+  archiveprefix = {arXiv},
+  abstract = {Urban Air Mobility (UAM) is an emerging transportation paradigm in which Uncrewed Aerial Systems (UAS) autonomously transport passengers and goods in cities. The UAS have different operators with different, sometimes competing goals, yet must share the airspace. We propose a negotiated, semi-distributed flight planner that optimizes UAS' flight lengths in a fair manner. Current flight planners might result in some UAS being given disproportionately shorter flight paths at the expense of others. We introduce Fair-CoPlan, a planner in which operators and a Provider of Service to the UAM (PSU) together compute fair flight paths. Fair-CoPlan has three steps: First, the PSU constrains take-off and landing choices for flights based on capacity at and around vertiports. Then, operators plan independently under these constraints. Finally, the PSU resolves any conflicting paths, optimizing for path length fairness. By fairly spreading the cost of deconfliction Fair-CoPlan encourages wider participation in UAM, ensures safety of the airspace and the areas below it, and promotes greater operator flexibility. We demonstrate Fair-CoPlan through simulation experiments and find fairer outcomes than a non-fair planner with minor delays as a trade-off.},
 }
 
 @inproceedings{Yamaguchi25,
@@ -179,6 +238,8 @@
   year = {2025},
   url = {https://ieeexplore.ieee.org/abstract/document/11164139},
   keywords = {Multi-Agent Systems, Task Allocation and Path Planning},
+  doi = {10.1109/case58245.2025.11164139},
+  abstract = {The Multi-Agent Path Finding (MAPF) problem on a graph is a fundamental research topic in robotics. This paper formulates a mathematical problem that not only captures path finding in traditional MAPF but also incorporates constraints related to weighted graphs, deadlines, and edge capacity considerations. The feasibility of this formulation is demonstrated and compared with Mixed Integer Linear Programming, Satisfiability Modulo Theories, and OR-Tools, focusing on scalability within a realistic delivery robot system.},
 }
 
 @inproceedings{Majd25,
@@ -188,6 +249,10 @@
   year = {2025},
   url = {https://arxiv.org/abs/2508.05773},
   keywords = {Optimal Planning and Safe Control, Barrier Function Methods},
+  doi = {10.1109/itsc60802.2025.11423534},
+  eprint = {2508.05773},
+  archiveprefix = {arXiv},
+  abstract = {Articulated vehicles such as tractor-trailers, yard trucks, and similar platforms must often reverse and maneuver in cluttered spaces where pedestrians are present. We present how Barrier-Rate guided Model Predictive Path Integral (BR-MPPI) control can solve navigation in such challenging environments. BR-MPPI embeds Control Barrier Function (CBF) constraints directly into the path-integral update. By steering the importance-sampling distribution toward collision-free, dynamically feasible trajectories, BR-MPPI enhances the exploration strength of MPPI and improves robustness of resulting trajectories. The method is evaluated in the high-fidelity CarMaker simulator on a 12 [m] tractor-trailer tasked with reverse and forward parking in a parking lot. BR-MPPI computes control inputs in above 100 [Hz] on a single GPU (for scenarios with eight obstacles) and maintains better parking clearance than a standard MPPI baseline and an MPPI with collision cost baseline.},
 }
 
 @article{Zhao25-STLGO,
@@ -197,6 +262,10 @@
   year = {2025},
   url = {https://dl.acm.org/doi/pdf/10.1145/3760258},
   keywords = {Spatio-Temporal Logic, Distributed Systems and Networks},
+  doi = {10.1145/3760258},
+  eprint = {2507.15147},
+  archiveprefix = {arXiv},
+  abstract = {Multi-agent systems (MASs) consisting of a number of autonomous agents that communicate, coordinate, and jointly sense the environment to achieve complex missions can be found in a variety of applications such as robotics, smart cities, and internet-of-things applications. Modeling and monitoring MAS requirements to guarantee overall mission objectives, safety, and reliability is an important problem. Such requirements implicitly require reasoning about diverse sensing and communication modalities between agents, analysis of the dependencies between agent tasks, and the spatial or virtual distance between agents. To capture such rich MAS requirements, we model agent interactions via multiple directed graphs, and introduce a new logic – Spatio-Temporal Logic with Graph Operators (STL-GO). The key innovation in STL-GO are graph operators that enable us to reason about the number of agents along either the incoming or outgoing edges of the underlying interaction graph that satisfy a given property of interest; for example, the requirement that an agent should sense at least two neighboring agents whose task graphs indicate the ability to collaborate. We then propose novel distributed monitoring conditions for individual agents that use only local information to determine whether or not an STL-GO specification is satisfied. We compare the expressivity of STL-GO against existing spatio-temporal logic formalisms, and demonstrate the utility of STL-GO and our distributed monitors in a bike-sharing and a multi-drone case study.},
 }
 
 @article{Zhang25,
@@ -206,6 +275,8 @@
   year = {2025},
   url = {papers/letters-zhang-2025.pdf},
   keywords = {Risk and Stochasticity, Optimal Planning and Safe Control},
+  doi = {10.1109/lcsys.2025.3571828},
+  abstract = {This paper proposes a sampled-data, measurement-robust, risk-aware control barrier function (RA-CBF) framework for stochastic systems with measurement uncertainty. In this framework, what is available for control design are measurements of the system states, which are subject to unknown noise. First, in order to estimate the system states from these measurements, an offline-trained neural network is employed as a state estimator. Next, to quantify the performance of the state estimator, the state space is discretized, and calibration datasets are sampled from the grid points. Conformal prediction is then implemented, providing the estimation error bound with user-defined probability. In addition, we leverage the estimation error bound into sampled-data robust RA-CBF design, such that the probability that the state of the system enters the unsafe set during a finite time horizon is bounded by a desired threshold. Various case studies demonstrate the effectiveness of the proposed method.},
 }
 
 @inproceedings{HSCC2025-probstar,
@@ -215,6 +286,8 @@
   year = {2025},
   url = {papers/hscc-tran-2025.pdf},
   keywords = {Runtime Verification and Monitoring, Learning-based Control and Analysis},
+  doi = {10.1145/3716863.3718035},
+  abstract = {This paper introduces a novel quantitative verification framework for analyzing the temporal behaviors of learning-enabled systems (LES). Our approach employs ProbStar Temporal Logic (ProbStarTL) to specify LES temporal behaviors alongside advanced reachability and verification algorithms. Unlike existing qualitative methods focusing primarily on reach-avoid properties, our framework enables quantitative analysis of temporal properties. ProbStarTL, distinct from Signal Temporal Logic, operates on sequences of timed probabilistic star reachable sets, known as ProbStar signals. It features a clear syntax and dual qualitative and quantitative semantics. Our framework includes depth-first search algorithms for generating ProbStar traces and novel verification algorithms that transform ProbStarTL specifications into a computable disjunctive normal form for analysis. Our verification algorithms allow for both exact and approximate analyses. The exact scheme guarantees sound and complete results with precise satisfaction probabilities, while the approximate scheme offers sound results with maximum and minimum satisfaction probabilities at a reduced computational cost. The new verification framework is implemented using StarV, and its effectiveness is demonstrated through case studies on a learning-based adaptive cruise control system and an advanced emergency braking system.},
 }
 
 @inproceedings{Parwana25,
@@ -224,6 +297,10 @@
   year = {2025},
   url = {https://arxiv.org/pdf/2506.07325},
   keywords = {Optimal Planning and Safe Control, Learning-based Control and Analysis},
+  doi = {10.48550/arXiv.2506.07325},
+  eprint = {2506.07325},
+  archiveprefix = {arXiv},
+  abstract = {Model Predictive Path Integral (MPPI) control provides a sampling-based framework for optimal control, while Control Barrier Functions (CBFs) provide a principled means of enforcing safety constraints. We introduce BR-MPPI, which integrates CBF-like conditions into MPPI's control sampling procedure. CBFs impose inequality constraints that bound the rate of change of barrier functions using a class-K function of the barrier value. We instead impose the CBF condition as an equality constraint using a parametric linear class-K function and augment the system state with its parameter. The parameter's time derivative serves as an additional control input optimized by MPPI. We further design a cost function that promotes parameter values consistent with Nagumo's condition at the safe-set boundary, thereby encouraging safety. The resulting multiple state- and control-dependent equality constraints pose a challenge for random control sampling. We address this through state transformations and control projections inspired by manifold path planning that map sampled controls onto the constraint manifold. We also incorporate learned signed distance fields to represent robot geometry and reduce computation time. Simulations demonstrate improved sample efficiency over vanilla MPPI and higher navigation success rates across five robot models compared with safety-oriented MPPI variants. Hardware experiments on a quadrotor further demonstrate the method's ability to navigate constrained environments near safe-set boundaries.},
 }
 
 @inproceedings{Tran25-CAV,
@@ -233,6 +310,8 @@
   year = {2025},
   url = {papers/2025_StarV.pdf},
   keywords = {Formal Methods and Verification, Learning-based Control and Analysis},
+  doi = {10.1007/978-3-031-98679-6_17},
+  abstract = {This paper presents StarV, a new tool for verifying deep neural networks (DNNs) and learning-enabled Cyber-Physical Systems (Le-CPS) using the well-known star reachability. Distinguished from existing star-based verification tools such as NNV and NNENUM and others, StarV not only offers qualitative verification techniques using Star and ImageStar reachability analysis but is also the first tool to propose using ProbStar reachability for quantitative verification of DNNs with piecewise linear activation functions and Le-CPS. Notably, it introduces a novel ProbStar Temporal Logic formalism and associated algorithms, enabling the quantitative verification of DNNs and Le-CPS’s temporal behaviors. Additionally, StarV presents a novel SparseImageStar set representation and associated reachability algorithm that allows users to verify deep convolutional neural networks and semantic segmentation networks with more memory efficiency. StarV is evaluated in comparison with state-of-the-art in many challenging benchmarks. The experiments show that StarV outperforms existing tools in many aspects, such as timing performance, scalability, and memory consumption.},
 }
 
 @article{Zhao25,
@@ -242,6 +321,10 @@
   year = {2025},
   url = {https://arxiv.org/abs/2504.02964},
   keywords = {Runtime Verification and Monitoring},
+  doi = {10.1145/3748818},
+  eprint = {2504.02964},
+  archiveprefix = {arXiv},
+  abstract = {Cyber-physical systems (CPS) designed in simulators, often consisting of multiple interacting agents (e.g. in multi-agent formations), behave differently in the real-world. We want to verify these systems during runtime when they are deployed. We thus propose robust predictive runtime verification (RPRV) algorithms for: (1) general stochastic CPS under signal temporal logic (STL) tasks, and (2) stochastic multi-agent systems (MAS) under spatio-temporal logic tasks. The RPRV problem presents the following challenges: (1) there may not be sufficient data on the behavior of the deployed CPS, (2) predictive models based on design phase system trajectories may encounter distribution shift during real-world deployment, and (3) the algorithms need to scale to the complexity of MAS and be applicable to spatio-temporal logic tasks. To address the challenges, we assume knowledge of an upper bound on the statistical distance between the trajectory distributions of the system at deployment and design time. We are motivated by our prior work [1, 2] where we proposed an accurate and an interpretable RPRV algorithm for general CPS, which we here extend to the MAS setting and spatio-temporal logic tasks. Specifically, we use a learned predictive model to estimate the system behavior at runtime and robust conformal prediction to obtain probabilistic guarantees by accounting for distribution shifts. Building on [1], we perform robust conformal prediction over the robust semantics of spatio-temporal reach and escape logic (STREL) to obtain centralized RPRV algorithms for MAS. We empirically validate our results in a drone swarm simulator, where we show the scalability of our RPRV algorithms to MAS and analyze the impact of different trajectory predictors on the verification result. To the best of our knowledge, these are the first statistically valid algorithms for MAS under distribution shift.},
 }
 
 @inproceedings{Wang25,
@@ -252,6 +335,10 @@
   url = {https://arxiv.org/abs/2504.06513},
   website = {https://lawliet9666.github.io/cvarbf/},
   keywords = {Motion Planning and Control},
+  doi = {10.1109/iros60139.2025.11246134},
+  eprint = {2504.06513},
+  archiveprefix = {arXiv},
+  abstract = {Robot navigation in dynamic, crowded environments poses a significant challenge due to the inherent uncertainties in the obstacle model. In this work, we propose a risk-adaptive approach based on the Conditional Value-at-Risk Barrier Function (CVaR-BF), where the risk level is automatically adjusted to accept the minimum necessary risk, achieving a good performance in terms of safety and optimization feasibility under uncertainty. Additionally, we introduce a dynamic zone-based barrier function which characterizes the collision likelihood by evaluating the relative state between the robot and the obstacle. By integrating risk adaptation with this new function, our approach adaptively expands the safety margin, enabling the robot to proactively avoid obstacles in highly dynamic environments. Comparisons and ablation studies demonstrate that our method outperforms existing social navigation approaches, and validate the effectiveness of our proposed framework.},
 }
 
 @article{NAHS2025,
@@ -261,6 +348,7 @@
   year = {2025},
   url = {https://www.sciencedirect.com/science/article/abs/pii/S1751570X2500007X},
   keywords = {Learning-based Control and Analysis, Runtime Verification and Monitoring},
+  doi = {10.1016/j.nahs.2025.101581},
 }
 
 @article{TCPS2025,
@@ -270,6 +358,10 @@
   year = {2025},
   url = {https://dl.acm.org/doi/full/10.1145/3696112},
   keywords = {Learning-based Control and Analysis},
+  doi = {10.1145/3696112},
+  eprint = {2403.15826},
+  archiveprefix = {arXiv},
+  abstract = {This paper introduces a model-based approach for training feedback controllers for an autonomous agent operating in a highly nonlinear (albeit deterministic) environment. We desire the trained policy to ensure that the agent satisfies specific task objectives and safety constraints, both expressed in Discrete-Time Signal Temporal Logic (DT-STL). One advantage for reformulation of a task via formal frameworks, like DT-STL, is that it permits quantitative satisfaction semantics. In other words, given a trajectory and a DT-STL formula, we can compute the robustness, which can be interpreted as an approximate signed distance between the trajectory and the set of trajectories satisfying the formula. We utilize feedback control, and we assume a feed forward neural network for learning the feedback controller. We show how this learning problem is similar to training recurrent neural networks (RNNs), where the number of recurrent units is proportional to the temporal horizon of the agent's task objectives. This poses a challenge: RNNs are susceptible to vanishing and exploding gradients, and naïve gradient descent-based strategies to solve long-horizon task objectives thus suffer from the same problems. To tackle this challenge, we introduce a novel gradient approximation algorithm based on the idea of dropout or gradient sampling. One of the main contributions is the notion of controller network dropout, where we approximate the NN controller in several time-steps in the task horizon by the control input obtained using the controller in a previous training step. We show that our control synthesis methodology, can be quite helpful for stochastic gradient descent to converge with less numerical issues, enabling scalable backpropagation over long time horizons and trajectories over high dimensional state spaces.},
 }
 
 @inproceedings{MPPI2024,
@@ -281,6 +373,10 @@
   video = {https://www.youtube.com/watch?v=0JyLC5gSw8g},
   code = {https://github.com/hardikparwana/social-navigation},
   keywords = {Optimal Planning and Safe Control, Risk and Stochasticity},
+  doi = {10.23919/acc63710.2025.11107447},
+  eprint = {2411.09198},
+  archiveprefix = {arXiv},
+  abstract = {Path Planning for stochastic hybrid systems presents a unique challenge of predicting distributions of future states subject to a state-dependent dynamics switching function. In this work, we propose a variant of Model Predictive Path Integral Control (MPPI) to plan kinodynamic paths for such systems. Monte Carlo may be inaccurate when few samples are chosen to predict future states under state-dependent disturbances. We employ recently proposed Unscented Transform-based methods to capture stochasticity in the states as well as the state-dependent switching surfaces. This is in contrast to previous works that perform switching based only on the mean of predicted states. We focus our motion planning application on the navigation of a mobile robot in the presence of dynamically moving agents whose responses are based on sensor-constrained attention zones. We evaluate our framework on a simulated mobile robot and show faster convergence to a goal without collisions when the robot exploits the hybrid human dynamics versus when it does not.},
 }
 
 @inproceedings{IROS2025,
@@ -291,6 +387,10 @@
   url = {https://arxiv.org/pdf/2409.13865},
   code = {https://github.com/cps-atlas/ndf-coroco},
   keywords = {Learning-based Control and Analysis, Optimal Planning and Safe Control},
+  doi = {10.1109/iros60139.2025.11246945},
+  eprint = {2409.13865},
+  archiveprefix = {arXiv},
+  abstract = {This paper presents a novel method for modeling the shape of a continuum robot as a Neural Configuration Euclidean Distance Function (N-CEDF). By learning separate distance fields for each link and combining them through the kinematics chain, the learned N-CEDF provides an accurate and computationally efficient representation of the robot's shape. The key advantage of a distance function representation of a continuum robot is that it enables efficient collision checking for motion planning in dynamic and cluttered environments, even with point-cloud observations. We integrate the N-CEDF into a Model Predictive Path Integral (MPPI) controller to generate safe trajectories for multi-segment continuum robots. The proposed approach is validated for continuum robots with various links in several simulated environments with static and dynamic obstacles.},
 }
 
 @inproceedings{Tuck25,
@@ -300,6 +400,10 @@
   year = {2025},
   url = {https://arxiv.org/abs/2504.15418},
   keywords = {Optimal Planning and Safe Control},
+  doi = {10.48550/arXiv.2504.15418},
+  eprint = {2504.15418},
+  archiveprefix = {arXiv},
+  abstract = {This paper introduces MRTA-Sim, a Python/ROS2/Gazebo simulator for testing approaches to Multi-Robot Task Allocation (MRTA) problems on simulated robots in complex, indoor environments. Grid-based approaches to MRTA problems can be too restrictive for use in complex, dynamic environments such in warehouses, department stores, hospitals, etc. However, approaches that operate in free-space often operate at a layer of abstraction above the control and planning layers of a robot and make an assumption on approximate travel time between points of interest in the system. These abstractions can neglect the impact of the tight space and multi-agent interactions on the quality of the solution. Therefore, MRTA solutions should be tested with the navigation stacks of the robots in mind, taking into account robot planning, conflict avoidance between robots, and human interaction and avoidance. This tool connects the allocation output of MRTA solvers to individual robot planning using the NAV2 stack and local, centralized multi-robot deconfliction using Control Barrier Function-Quadrtic Programs (CBF-QPs), creating a platform closer to real-world operation for more comprehensive testing of these approaches. The simulation architecture is modular so that users can swap out methods at different levels of the stack. We show the use of our system with a Satisfiability Modulo Theories (SMT)-based approach to dynamic MRTA on a fleet of indoor delivery robots.},
 }
 
 @inproceedings{AAAIw2024,
@@ -309,6 +413,9 @@
   year = {2025},
   url = {https://arxiv.org/abs/2411.16027},
   keywords = {Testing, Falsification, and Specification},
+  eprint = {2411.16027},
+  archiveprefix = {arXiv},
+  abstract = {Testing Automated Driving Systems (ADS) in simulation with realistic driving scenarios is important for verifying their performance. However, converting real-world driving videos into simulation scenarios is a significant challenge due to the complexity of interpreting high-dimensional video data and the time-consuming nature of precise manual scenario reconstruction. In this work, we propose a novel framework that automates the conversion of real-world car crash videos into detailed simulation scenarios for ADS testing. Our approach leverages prompt-engineered Video Language Models(VLM) to transform dashcam footage into SCENIC scripts, which define the environment and driving behaviors in the CARLA simulator, enabling the generation of realistic simulation scenarios. Importantly, rather than solely aiming for one-to-one scenario reconstruction, our framework focuses on capturing the essential driving behaviors from the original video while offering flexibility in parameters such as weather or road conditions to facilitate search-based testing. Additionally, we introduce a similarity metric that helps iteratively refine the generated scenario through feedback by comparing key features of driving behaviors between the real and simulated videos. Our preliminary results demonstrate substantial time efficiency, finishing the real-to-sim conversion in minutes with full automation and no human intervention, while maintaining high fidelity to the original driving events.},
 }
 
 @article{STTT2024,
@@ -320,6 +427,9 @@
   website = {https://cps-atlas.github.io/strem/},
   code = {https://github.com/cps-atlas/strem},
   keywords = {Runtime Verification and Monitoring},
+  eprint = {2411.05946},
+  archiveprefix = {arXiv},
+  abstract = {Perception in fields like robotics, manufacturing, and data analysis generates large volumes of temporal and spatial data to effectively capture their environments. However, sorting through this data for specific scenarios is a meticulous and error-prone process, often dependent on the application, and lacks generality and reproducibility. In this work, we introduce SpREs as a novel querying language for pattern matching over perception streams containing spatial and temporal data derived from multi-modal dynamic environments. To highlight the capabilities of SpREs, we developed the STREM tool as both an offline and online pattern matching framework for perception data. We demonstrate the offline capabilities of STREM through a case study on a publicly available AV dataset (Woven Planet Perception) and its online capabilities through a case study integrating STREM in ROS with the CARLA simulator. We also conduct performance benchmark experiments on various SpRE queries. Using our matching framework, we are able to find over 20,000 matches within 296 ms making STREM applicable in runtime monitoring applications.},
 }
 
 @inproceedings{TSA2024,
@@ -330,6 +440,9 @@
   url = {papers/rss-tsa24.pdf},
   code = {https://github.com/bardhh/cbfkit},
   keywords = {Optimal Planning and Safe Control},
+  eprint = {2407.13693},
+  archiveprefix = {arXiv},
+  abstract = {The rapid advancement of robotics necessitates robust tools for developing and testing safe control architectures in dynamic and uncertain environments. Ensuring safety and reliability in robotics, especially in safety-critical applications, is crucial, driving substantial industrial and academic efforts. In this context, we extend CBFkit, a Python/ROS2 toolbox, which now incorporates a planner using reach-avoid specifications as a cost function. This integration with the Model Predictive Path Integral (MPPI) controllers enables the toolbox to satisfy complex tasks while ensuring formal safety guarantees under various sources of uncertainty using Control Barrier Functions (CBFs). CBFkit is optimized for speed using JAX for automatic differentiation and jaxopt for quadratic program solving. The toolbox supports various robotic applications, including autonomous navigation, human-robot interaction, and multi-robot coordination. The toolbox also offers a comprehensive library of planner, controller, sensor, and estimator implementations. Through a series of examples, we demonstrate the enhanced capabilities of CBFkit in different robotic scenarios.},
 }
 
 @article{TCPS2024,
@@ -339,15 +452,21 @@
   year = {2024},
   url = {https://arxiv.org/abs/2403.15826},
   keywords = {Learning-based Control and Analysis},
+  doi = {10.1145/3696112},
+  eprint = {2403.15826},
+  archiveprefix = {arXiv},
+  abstract = {This paper introduces a model-based approach for training feedback controllers for an autonomous agent operating in a highly nonlinear (albeit deterministic) environment. We desire the trained policy to ensure that the agent satisfies specific task objectives and safety constraints, both expressed in Discrete-Time Signal Temporal Logic (DT-STL). One advantage for reformulation of a task via formal frameworks, like DT-STL, is that it permits quantitative satisfaction semantics. In other words, given a trajectory and a DT-STL formula, we can compute the robustness, which can be interpreted as an approximate signed distance between the trajectory and the set of trajectories satisfying the formula. We utilize feedback control, and we assume a feed forward neural network for learning the feedback controller. We show how this learning problem is similar to training recurrent neural networks (RNNs), where the number of recurrent units is proportional to the temporal horizon of the agent's task objectives. This poses a challenge: RNNs are susceptible to vanishing and exploding gradients, and naïve gradient descent-based strategies to solve long-horizon task objectives thus suffer from the same problems. To tackle this challenge, we introduce a novel gradient approximation algorithm based on the idea of dropout or gradient sampling. One of the main contributions is the notion of controller network dropout, where we approximate the NN controller in several time-steps in the task horizon by the control input obtained using the controller in a previous training step. We show that our control synthesis methodology, can be quite helpful for stochastic gradient descent to converge with less numerical issues, enabling scalable backpropagation over long time horizons and trajectories over high dimensional state spaces.},
 }
 
 @inproceedings{ADHS2024,
-  title = {LB4TL: Smooth Semantics for Temporal Logic for Scalable Training of Neural Feedback Controllers},
+  title = {LB4TL: A Smooth Semantics for Temporal Logic to Train Neural Feedback Controllers},
   author = {Navid Hashemi and Sam Williams and Bardh Hoxha and Danil Prokhorov and Georgios Fainekos and Jyotirmoy Deshmukh},
   booktitle = {The 8th IFAC Conference on Analysis and Design of Hybrid Systems (ADHS), July 2024},
   year = {2024},
   url = {papers/adhs2024.pdf},
   keywords = {Learning-based Control and Analysis},
+  doi = {10.1016/j.ifacol.2024.07.445},
+  abstract = {This paper presents a framework for training neural network (NN)-based feedback controllers for autonomous agents with deterministic nonlinear dynamics to satisfy task objectives and safety constraints expressed in discrete-time Signal Temporal Logic (DT-STL). Control synthesis that uses the robustness semantics of DT-STL poses challenges due to its non-convexity, non-differentiability, and recursive definition, in particular when it is used to train NN-based controllers. We introduce a smooth neuro-symbolic computation graph to encode DT-STL robustness to represent a smooth approximation of the robustness, enabling the use of powerful stochastic gradient descent and backpropagation-based optimization for training. Our approximation guarantees that it lower bounds the robustness value of a given DT-STL formula, and shows orders of magnitude improvement over existing smooth approximations when applied to control synthesis. We demonstrate our approach on planning to satisfy complex spatio-temporal and sequential tasks, and show scalability with formula complexity.},
 }
 
 @inproceedings{ICRA2024,
@@ -358,6 +477,10 @@
   url = {papers/ICRA2024_TPO_Optim.pdf},
   video = {https://youtu.be/_1YuUj3fuV0},
   keywords = {Optimal Planning and Safe Control},
+  doi = {10.1109/icra57147.2024.10611547},
+  eprint = {2405.00687},
+  archiveprefix = {arXiv},
+  abstract = {This paper addresses the challenge of planning a sequence of tasks to be performed by multiple robots while minimizing the overall completion time subject to timing and precedence constraints. Our approach uses the Timed Partial Orders (TPO) model to specify these constraints. We translate this problem into a Traveling Salesman Problem (TSP) variant with timing and precedent constraints, and we solve it as a Mixed Integer Linear Programming (MILP) problem. Our contributions include a general planning framework for TPO specifications, a MILP formulation accommodating time windows and precedent constraints, its extension to multi-robot scenarios, and a method to quantify plan robustness. We demonstrate our framework on several case studies, including an aircraft turnaround task involving three Jackal robots, highlighting the approach's potential applicability to important real-world problems. Our benchmark results show that our MILP method outperforms state-of-the-art open-source TSP solvers OR-Tools.},
 }
 
 @inproceedings{IROS2024,
@@ -369,6 +492,10 @@
   website = {https://bardhh.github.io/cbfkit/},
   code = {https://github.com/bardhh/cbfkit},
   keywords = {Optimal Planning and Safe Control},
+  doi = {10.1109/iros58592.2024.10801431},
+  eprint = {2404.07158},
+  archiveprefix = {arXiv},
+  abstract = {This paper introduces CBFKit, a Python/ROS toolbox for safe robotics planning and control under uncertainty. The toolbox provides a general framework for designing control barrier functions for mobility systems within both deterministic and stochastic environments. It can be connected to the ROS open-source robotics middleware, allowing for the setup of multi-robot applications, encoding of environments and maps, and integrations with predictive motion planning algorithms. Additionally, it offers multiple CBF variations and algorithms for robot control. The CBFKit is demonstrated on the Toyota Human Support Robot (HSR) in both simulation and in physical experiments.},
 }
 
 @inproceedings{ACC2024,
@@ -378,6 +505,10 @@
   year = {2024},
   url = {https://arxiv.org/abs/2403.20258},
   keywords = {Optimal Planning and Safe Control, Risk and Stochasticity},
+  doi = {10.23919/acc60939.2024.10644792},
+  eprint = {2403.20258},
+  archiveprefix = {arXiv},
+  abstract = {This paper addresses the problem of risk-aware fixed-time stabilization of a class of uncertain, output-feedback nonlinear systems modeled via stochastic differential equations. First, novel classes of certificate functions, namely risk-aware fixed-time- and risk-aware path-integral-control Lyapunov functions, are introduced. Then, it is shown how the use of either for control design certifies that a system is both stable in probability and probabilistically fixed-time convergent (for a given probability) to a goal set. That is, the system trajectories probabilistically reach the set within a finite time, independent of the initial condition, despite the additional presence of measurement noise. These methods represent an improvement over the state-of-the-art in stochastic fixed-time stabilization, which presently offers bounds on the settling-time function in expectation only. The theoretical results are verified by an empirical study on an illustrative, stochastic, nonlinear system and the proposed controllers are evaluated against an existing method. Finally, the methods are demonstrated via a simulated fixed-wing aerial robot on a reach-avoid scenario to highlight their ability to certify the probability that a system safely reaches its goal.},
 }
 
 @inproceedings{NFM_2024,
@@ -388,6 +519,10 @@
   url = {https://arxiv.org/abs/2403.11737},
   code = {https://github.com/victoria-tuck/SMrTa},
   keywords = {Optimal Planning and Safe Control},
+  doi = {10.1007/978-3-031-60698-4_20},
+  eprint = {2403.11737},
+  archiveprefix = {arXiv},
+  abstract = {Multi-Robot Task Allocation (MRTA) is a problem that arises in many application domains including package delivery, warehouse robotics, and healthcare. In this work, we consider the problem of MRTA for a dynamic stream of tasks with task deadlines and capacitated agents (capacity for more than one simultaneous task). Previous work commonly focuses on the static case, uses specialized algorithms for restrictive task specifications, or lacks guarantees. We propose an approach to Dynamic MRTA for capacitated robots that is based on Satisfiability Modulo Theories (SMT) solving and addresses these concerns. We show our approach is both sound and complete, and that the SMT encoding is general, enabling extension to a broader class of task specifications. We show how to leverage the incremental solving capabilities of SMT solvers, keeping learned information when allocating new tasks arriving online, and to solve non-incrementally, which we provide runtime comparisons of. Additionally, we provide an algorithm to start with a smaller but potentially incomplete encoding that can iteratively be adjusted to the complete encoding. We evaluate our method on a parameterized set of benchmarks encoding multi-robot delivery created from a graph abstraction of a hospital-like environment. The effectiveness of our approach is demonstrated using a range of encodings, including quantifier-free theories of uninterpreted functions and linear or bitvector arithmetic across multiple solvers.},
 }
 
 @inproceedings{yang2023safe,
@@ -397,7 +532,11 @@
   year={2024}
 ,
   url = {papers/acc2024.pdf},
-  keywords = {Optimal Planning and Safe Control}
+  keywords = {Optimal Planning and Safe Control},
+  doi = {10.23919/acc60939.2024.10644200},
+  eprint = {2311.17201},
+  archiveprefix = {arXiv},
+  abstract = {Control Barrier Functions (CBF) have provided a very versatile framework for the synthesis of safe control architectures for a wide class of nonlinear dynamical systems. Typically, CBF-based synthesis approaches apply to systems that exhibit nonlinear – but smooth – relationship in the state of the system and linear relationship in the control input. In contrast, the problem of safe control synthesis using CBF for hybrid dynamical systems, i.e., systems which have a discontinuous relationship in the system state, remains largely unexplored. In this work, we build upon the progress on CBF-based control to formulate a theory for safe control synthesis for hybrid dynamical systems. Under the assumption that local CBFs can be synthesized for each mode of operation of the hybrid system, we show how to construct CBF that can guarantee safe switching between modes. The end result is a switching CBF-based controller which provides global safety guarantees. The effectiveness of our proposed approach is demonstrated on two simulation studies.},
 }
 
 @inproceedings{zhao2023robust,
@@ -408,7 +547,11 @@
 ,
   award = {Finalist for Best Paper Award},
   url = {papers/ICCPS2024.pdf},
-  keywords = {Runtime Verification and Monitoring, Risk and Stochasticity}
+  keywords = {Runtime Verification and Monitoring, Risk and Stochasticity},
+  doi = {10.1109/iccps61052.2024.00022},
+  eprint = {2311.09482},
+  archiveprefix = {arXiv},
+  abstract = {Cyber-physical systems (CPS) designed in simulators behave differently in the real-world. Once they are deployed in the real-world, we would hence like to predict system failures during runtime. We propose robust predictive runtime verification (RPRV) algorithms under signal temporal logic (STL) tasks for general stochastic CPS. The RPRV problem faces several challenges: (1) there may not be sufficient data of the behavior of the deployed CPS, (2) predictive models are based on a distribution over system trajectories encountered during the design phase, i.e., there may be a distribution shift during deployment. To address these challenges, we assume to know an upper bound on the statistical distance (in terms of an f-divergence) between the distributions at deployment and design time, and we utilize techniques based on robust conformal prediction. Motivated by our results in [1], we construct an accurate and an interpretable RPRV algorithm. We use a trajectory prediction model to estimate the system behavior at runtime and robust conformal prediction to obtain probabilistic guarantees by accounting for distribution shifts. We precisely quantify the relationship between calibration data, desired confidence, and permissible distribution shift. To the best of our knowledge, these are the first statistically valid algorithms under distribution shift in this setting. We empirically validate our algorithms on a Franka manipulator within the NVIDIA Isaac sim environment.},
 }
 
 @inproceedings{parwana2025feasible,
@@ -418,7 +561,11 @@
   year = {2025},
   pages = {171--178},
   url = {https://arxiv.org/abs/2312.07803},
-  keywords = {Runtime Verification and Monitoring, Optimal Planning and Safe Control}
+  keywords = {Runtime Verification and Monitoring, Optimal Planning and Safe Control},
+  doi = {10.1109/ccta53793.2025.11151444},
+  eprint = {2312.07803},
+  archiveprefix = {arXiv},
+  abstract = {Quadratic programs (QP) subject to multiple time-dependent control barrier function (CBF) based constraints have been used to design safety-critical controllers. However, ensuring the existence of a solution at all times to the QP subject to multiple CBF constraints (hereby called compatibility) is non-trivial. We quantify the feasible control input space defined by multiple CBFs at a state in terms of its volume. We then introduce a novel feasible space (FS) CBF that prevents this volume from going to zero. FS-CBF is shown to be a sufficient condition for the compatibility of multiple CBFs. For high-dimensional systems though, finding a valid FS-CBF may be difficult due to the limitations of existing computational hardware or theoretical approaches. In such cases, we show empirically that imposing the feasible space volume as a candidate FS-CBF not only enhances feasibility but also exhibits reduced sensitivity to changes in the user-chosen parameters such as gains of the nominal controller. Finally, paired with a global planner, we evaluate our controller for navigation among other dynamically moving agents in the AWS Hospital gazebo environment. The proposed controller is demonstrated to outperform the standard CBF-QP controller in maintaining feasibility.},
 }
 
 @inproceedings{anderson2023pattern,
@@ -433,7 +580,9 @@
   award = {Finalist for Best Paper Award},
   url = {papers/RV2023.pdf},
   website = {https://cps-atlas.github.io/strem/},
-  keywords = {Runtime Verification and Monitoring}
+  keywords = {Runtime Verification and Monitoring},
+  doi = {10.1007/978-3-031-44267-4_13},
+  abstract = {We introduce Spatial Regular Expressions (SpREs) as a novel querying language for pattern matching over perception streams containing spatial and temporal data. To highlight the capabilities of SpREs, we developed the Strem tool as a matching framework that works in both the offline and online domain. We demonstrate the tool through an offline example with an AV dataset, an online example through an integration with the ROS and CARLA simulators, and an initial set of performance benchmarks on various SpRE queries. From our designed matching framework, we are able to find over 20,000 matches within 296 ms making it highly usable in runtime monitoring applications.},
 }
 
 @article{STTT2023,
@@ -444,6 +593,11 @@
   url = {papers/rtamt2023.pdf},
   code = {https://github.com/nickovic/rtamt},
   keywords = {Runtime Verification and Monitoring},
+  doi = {10.1007/s10009-023-00720-3},
+  pdf = {https://arxiv.org/pdf/2501.18608},
+  eprint = {2501.18608},
+  archiveprefix = {arXiv},
+  abstract = {In this paper, we present Real-Time Analog Monitoring Tool (RTAMT), a tool for quantitative monitoring of Signal Temporal Logic (STL) specifications. The library implements a flexible architecture that supports: (1) various environments connected by an Application Programming Interface (API) in Python, (2) various flavors of temporal logic specification and robustness notion such as STL, including an interface-aware variant that distinguishes between input and output variables, and (3) discrete-time and dense-time interpretation of STL with generation of online and offline monitors. We specifically focus on robotics and Cyber-Physical Systems (CPSs) applications, showing how to integrate RTAMT with (1) the Robot Operating System (ROS) and (2) MATLAB/Simulink environments. We evaluate the tool by demonstrating several use scenarios involving service robotic and avionic applications.},
 }
 
 @inproceedings{nishitani2023checkmate,
@@ -455,7 +609,9 @@
   organization={IEEE}
 ,
   url = {papers/CASE2023.pdf},
-  keywords = {Runtime Verification and Monitoring}
+  keywords = {Runtime Verification and Monitoring},
+  doi = {10.1109/case56687.2023.10260405},
+  abstract = {The development of control software for large-scale, complex systems remains a challenge. Control software development typically involves simulation or experimental testing to verify that system requirements are satisfied. However, if these tests detect failure data, that is, data that do not satisfy system requirements, the developer needs to perform system behavior analysis, fault localization and system modification. This process can be time-consuming and may require domain-specific knowledge. In this paper, we propose the Checkmate Timing Detection (CMTD) method to support the localization of unexpected behavior that causes failure. CMTD identifies anomalous behavior of the failure data by analyzing data obtained during the testing phase. The method can be utilized without specialized domain-specific knowledge. To demonstrate the approach, CMTD is applied to autonomous mobile robots operating in an indoor environment. We demonstrate through experimental evaluation that faulty system behaviors are accurately detected in a number of scenarios. The proposed method may also be utilized in control software applications and is expected to accelerate the software development process.},
 }
 
 @inproceedings{tran2023quantitative,
@@ -467,7 +623,9 @@
 ,
   code = {https://github.com/V2A2/StarV},
   url = {papers/HSCC2023ProbStars.pdf},
-  keywords = {Learning-based Control and Analysis, Risk and Stochasticity, Verification and Reachability}
+  keywords = {Learning-based Control and Analysis, Risk and Stochasticity, Verification and Reachability},
+  doi = {10.1145/3575870.3587112},
+  abstract = {Most deep neural network (DNN) verification research focuses on qualitative verification, which answers whether or not a DNN violates a safety/robustness property. This paper proposes an approach to convert qualitative verification into quantitative verification for neural networks. The resulting quantitative verification method not only can answer YES or NO questions but also can compute the probability of a property being violated. To do that, we introduce the concept of a probabilistic star (or shortly ProbStar), a new variant of the well-known star set, in which the predicate variables belong to a Gaussian distribution and propose an approach to compute the probability of a probabilistic star in high-dimensional space. Unlike existing works dealing with constrained input sets, our work considers the input set as a truncated multivariate normal (Gaussian) distribution, i.e., besides the constraints on the input variables, the input set has a probability of the constraints being satisfied. The input distribution is represented as a probabilistic star set and is propagated through a network to construct the output reachable set containing multiple ProbStars, which are used to verify the safety or robustness properties of the network. In case of a property is violated, the violation probability can be computed precisely by an exact verification algorithm or approximately by an overapproximate verification algorithm. The proposed approach is implemented in a tool named StarV and is evaluated using the well-known ACASXu networks and a rocket landing benchmark.},
 }
 
 @inproceedings{tran2023verification,
@@ -479,16 +637,22 @@
 ,
   code = {https://github.com/verivital/nnv},
   url = {papers/HSCC2023RNNVer.pdf},
-  keywords = {Learning-based Control and Analysis, Verification and Reachability}
+  keywords = {Learning-based Control and Analysis, Verification and Reachability},
+  doi = {10.1145/3575870.3587128},
+  abstract = {The paper extends the recent star reachability method to verify the robustness of recurrent neural networks (RNNs) for use in safety-critical applications. RNNs are a popular machine learning method for various applications, but they are vulnerable to adversarial attacks, where slightly perturbing the input sequence can lead to an unexpected result. Recent notable techniques for verifying RNNs include unrolling, and invariant inference approaches. The first method has scaling issues since unrolling an RNN creates a large feedforward neural network. The second method, using invariant sets, has better scalability but can produce unknown results due to the accumulation of overapproximation errors over time. This paper introduces a complementary verification method for RNNs that is both sound and complete. A relaxation parameter can be used to convert the method into a fast overapproximation method that still provides soundness guarantees. The method is designed to be used with NNV, a tool for verifying deep neural networks and learning-enabled cyber-physical systems. Compared to state-of-the-art methods, the extended exact reachability method is 10× faster, and the overapproximation method is 100× to 5000× faster.},
 }
 
 @inproceedings{ICCPS2023,
   title = {A Neurosymbolic Approach to the Verification of Temporal Logic Properties of Learning enabled Control Systems},
-  author = {Navid Hashemi and Bardh Hoxha and Tomoya Yamaguchi and Danil Prokhorov and Geogios Fainekos and Jyotirmoy Deshmukh},
+  author = {Navid Hashemi and Bardh Hoxha and Tomoya Yamaguchi and Danil Prokhorov and Georgios Fainekos and Jyotirmoy Deshmukh},
   booktitle = {ACM/IEEE International Conference on Cyber-Physical Systems (ICCPS), 2023},
   year = {2023},
   url = {https://arxiv.org/pdf/2303.05394},
   keywords = {Learning-based Control and Analysis},
+  doi = {10.1145/3576841.3585928},
+  eprint = {2303.05394},
+  archiveprefix = {arXiv},
+  abstract = {Signal Temporal Logic (STL) has become a popular tool for expressing formal requirements of Cyber-Physical Systems (CPS). The problem of verifying STL properties of neural network-controlled CPS remains a largely unexplored problem. In this paper, we present a model for the verification of Neural Network (NN) controllers for general STL specifications using a custom neural architecture where we map an STL formula into a feed-forward neural network with ReLU activation. In the case where both our plant model and the controller are ReLU-activated neural networks, we reduce the STL verification problem to reachability in ReLU neural networks. We also propose a new approach for neural network controllers with general activation functions; this approach is a sound and complete verification approach based on computing the Lipschitz constant of the closed-loop control system. We demonstrate the practical efficacy of our techniques on a number of examples of learning-enabled control systems.},
 }
 
 @inproceedings{hashemi2023risk,
@@ -500,7 +664,11 @@
   organization={IEEE}
 ,
   url = {https://arxiv.org/abs/2210.07439},
-  keywords = {Learning-based Control and Analysis, Risk and Stochasticity}
+  keywords = {Learning-based Control and Analysis, Risk and Stochasticity},
+  doi = {10.23919/acc55779.2023.10156345},
+  eprint = {2210.07439},
+  archiveprefix = {arXiv},
+  abstract = {In this paper, we consider the problem of synthesizing a controller in the presence of uncertainty such that the resulting closed-loop system satisfies certain hard constraints while optimizing certain (soft) performance objectives. We assume that the hard constraints encoding safety or mission-critical task objectives are expressed using Signal Temporal Logic (STL), while performance is quantified using standard cost functions on system trajectories. In order to prioritize the satisfaction of the hard STL constraints, we utilize the framework of control barrier functions (CBFs) and algorithmically obtain CBFs for STL objectives. We assume that the controllers are modeled using neural networks (NNs) and provide an optimization algorithm to learn the optimal parameters for the NN controller that optimize the performance at a user-specified robustness margin for the safety specifications. We use the formalism of risk measures to evaluate the risk incurred by the trade-off between robustness margin of the system and its performance. We demonstrate the efficacy of our approach on well-known difficult examples for nonlinear control such as a quad-rotor and a unicycle, where the mission objectives for each system include hard timing constraints and safety objectives.},
 }
 
 @inproceedings{watanabe2023timed,
@@ -513,7 +681,11 @@
   year={2023}
 ,
   url = {https://arxiv.org/abs/2302.02501},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1609/icaps.v33i1.27246},
+  eprint = {2302.02501},
+  archiveprefix = {arXiv},
+  abstract = {In this work, we propose the model of timed partial orders (TPOs) for specifying workflow schedules, especially for modeling manufacturing processes. TPOs integrate partial orders over events in a workflow, specifying “happens-before” relations, with timing constraints specified using guards and resets on clocks – an idea borrowed from timed-automata specifications. TPOs naturally allow us to capture event ordering, along with a restricted but useful class of timing relationships. Next, we consider the problem of mining TPO schedules from workflow logs, which include events along with their time stamps. We demonstrate a relationship between formulating TPOs and the graph-coloring problem, and present an algorithm for learning TPOs with correctness guarantees. We demonstrate our approach on synthetic datasets, including two datasets inspired by real-life applications of aircraft turnaround and gameplay videos of the Overcooked computer game. Our TPO mining algorithm can infer TPOs involving hundreds of events from thousands of data-points within a few seconds. We show that the resulting TPOs provide useful insights into the dependencies and timing constraints for workflows.},
 }
 
 @inproceedings{black2023safety,
@@ -523,17 +695,25 @@
   year={2023}
 ,
   url = {https://arxiv.org/abs/2304.01040},
-  keywords = {Risk and Stochasticity, Optimal Planning and Safe Control}
+  keywords = {Risk and Stochasticity, Optimal Planning and Safe Control},
+  doi = {10.1109/icra48891.2023.10161379},
+  eprint = {2304.01040},
+  archiveprefix = {arXiv},
+  abstract = {We propose a novel class of risk-aware control barrier functions (RA-CBFs) for the control of stochastic safety-critical systems. Leveraging a result from the stochastic level-crossing literature, we deviate from the martingale theory that is currently used in stochastic CBF techniques and prove that a RA-CBF based control synthesis confers a tighter upper bound on the probability of the system becoming unsafe within a finite time interval than existing approaches. We highlight the advantages of our proposed approach over the state-of-the-art via a comparative study on an mobile-robot example, and further demonstrate its viability on an autonomous vehicle highway merging problem in dense traffic.},
 }
 
 @inproceedings{ozmen2021discovering,
-  title={Discovering physical interaction vulnerabilities in IoT deployments},
+  title={Discovering IoT Physical Channel Vulnerabilities},
   author={Ozmen, Muslum Ozgur and Li, Xuansong and Chu, Andrew Chun-An and Celik, Z Berkay and Hoxha, Bardh and Zhang, Xiangyu},
   booktitle={ACM SIGSAC Conference on Computer and Communications Security (CCS), 2022},
   year={2022}
 ,
   url = {https://arxiv.org/abs/2102.01812},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1145/3548606.3560644},
+  eprint = {2102.01812},
+  archiveprefix = {arXiv},
+  abstract = {Smart homes contain diverse sensors and actuators controlled by IoT apps that provide custom automation. Prior works showed that an adversary could exploit physical interaction vulnerabilities among apps and put the users and environment at risk, e.g., to break into a house, an adversary turns on the heater to trigger an app that opens windows when the temperature exceeds a threshold. Currently, the safe behavior of physical interactions relies on either app code analysis or dynamic analysis of device states with manually derived policies by developers. However, existing works fail to achieve sufficient breadth and fidelity to translate the app code into their physical behavior or provide incomplete security policies, causing poor accuracy and false alarms. In this paper, we introduce a new approach, IoTSeer, which efficiently combines app code analysis and dynamic analysis with new security policies to discover physical interaction vulnerabilities. IoTSeer works by first translating sensor events and actuator commands of each app into a physical execution model (PeM) and unifying PeMs to express composite physical execution of apps (CPeM). CPeM allows us to deploy IoTSeer in different smart homes by defining its execution parameters with minimal data collection. IoTSeer supports new security policies with intended/unintended physical channel labels. It then efficiently checks them on the CPeM via falsification, which addresses the undecidability of verification due to the continuous and discrete behavior of IoT devices. We evaluate IoTSeer in an actual house with 14 actuators, six sensors, and 39 apps. IoTSeer discovers 16 unique policy violations, whereas prior works identify only 2 out of 16 with 18 falsely flagged violations. IoTSeer only requires 30 mins of data collection for each actuator to set the CPeM parameters and is adaptive to newly added, removed, and relocated devices.},
 }
 
 @inproceedings{WFML2022,
@@ -544,6 +724,7 @@
   url = {papers/WFML2022.pdf},
   video = {https://slideslive.com/38985959},
   keywords = {Learning-based Control and Analysis, Verification and Reachability},
+  abstract = {This paper presents the Veritex tool for safety verification and repair of deep neural networks (DNNs). Veritex includes methods for exact (sound and complete) analysis and over-approximative (sound and incomplete) reachability analysis of DNNs using novel set representations, including the facet-vertex incidence matrix, face lattice, and V-zono. In addition to sound and complete safety verification of DNNs, these methods can also efficiently compute the exact output reachable domain, as well as the exact unsafe input space that causes safety violations of DNNs in the output. More importantly, based on the exact unsafe input-output reachable domain, Veritex can repair unsafe DNNs on multiple safety properties with negligible performance degradation. The repair is conducted by updating the DNN parameter through retraining. The approach also works in the absence of the safe model reference and the original dataset for learning. Veritex primarily addresses the issue of constructing provably safe DNNs, which is not yet significantly addressed in most of the current formal methods for trustworthy artificial intelligence (AI). The utility of Veritex is evaluated for these two aspects, specifically safety verification and DNN repair. Benchmarks for verification include the ACAS Xu networks, and benchmarks for the repair include unsafe ACAS Xu networks and an unsafe agent trained in deep reinforcement learning (DRL).},
 }
 
 @inproceedings{bogomolov2022runtime,
@@ -555,7 +736,9 @@
   organization={IEEE}
 ,
   url = {papers/ITSC2022.pdf},
-  keywords = {Runtime Verification and Monitoring, Learning-based Control and Analysis}
+  keywords = {Runtime Verification and Monitoring, Learning-based Control and Analysis},
+  doi = {10.1109/itsc55140.2022.9922294},
+  abstract = {The development of safe autonomous vehicles remains a challenge. Modern autonomous driving controllers are able to operate safely in most operating conditions, however, rare conditions may cause undesired behaviors. To alleviate this issue, a complex controller may be paired with a simpler, yet verified, controller in a simplex architecture. To switch between the two, we take inspiration from formal methods, namely reachability analysis, to develop an online method called neural reachability that estimates the reachable sets of the system. The method predicts the possible states of the system under uncertain initial states and disturbances in control. The approach utilizes deep neural networks for conservative approximation of reachable sets in bounded time. If an intersection of the reachable set with an unsafe set is detected, a simple verified controller is utilized. We show how a deep neural network is trained using existing reachability analysis algorithms and demonstrate how neural reachability may be utilized in a simplex architecture. Also, we provide probabilistic guarantees based on statistical model checking approaches. Finally, the approach is evaluated as part of a resilient safety architecture for autonomous vehicles in a simulated environment with several maneuvers. Our evaluation demonstrates that reachability analysis can be done within a fraction of a second and outperforms traditional nonlinear reachability tools by two orders of magnitude.},
 }
 
 @inproceedings{yang2022neural,
@@ -569,7 +752,11 @@
   code = {https://github.com/Shaddadi/veritex},
   award = {Best Software Artifact Award},
   url = {https://arxiv.org/pdf/2108.04214.pdf},
-  keywords = {Learning-based Control and Analysis, Verification and Reachability}
+  keywords = {Learning-based Control and Analysis, Verification and Reachability},
+  doi = {10.1007/978-3-031-15839-1_13},
+  eprint = {2108.04214},
+  archiveprefix = {arXiv},
+  abstract = {Safety is a critical concern for the next generation of autonomy that is likely to rely heavily on deep neural networks for perception and control. Formally verifying the safety and robustness of well-trained DNNs and learning-enabled systems under attacks, model uncertainties, and sensing errors is essential for safe autonomy. This research proposes a framework to repair unsafe DNNs in safety-critical systems with reachability analysis. The repair process is inspired by adversarial training which has demonstrated high effectiveness in improving the safety and robustness of DNNs. Different from traditional adversarial training approaches where adversarial examples are utilized from random attacks and may not be representative of all unsafe behaviors, our repair process uses reachability analysis to compute the exact unsafe regions and identify sufficiently representative examples to enhance the efficacy and efficiency of the adversarial training. The performance of our framework is evaluated on two types of benchmarks without safe models as references. One is a DNN controller for aircraft collision avoidance with access to training data. The other is a rocket lander where our framework can be seamlessly integrated with the well-known deep deterministic policy gradient (DDPG) reinforcement learning algorithm. The experimental results show that our framework can successfully repair all instances on multiple safety specifications with negligible performance degradation. In addition, to increase the computational and memory efficiency of the reachability analysis algorithm, we propose a depth-first-search algorithm that combines an existing exact analysis method with an over-approximation approach based on a new set representation. Experimental results show that our method achieves a five-fold improvement in runtime and a two-fold improvement in memory usage compared to exact analysis.},
 }
 
 @article{hekmatnejad2022formalizing,
@@ -579,7 +766,11 @@
   year={2024}
 ,
   url = {https://arxiv.org/pdf/2206.14372.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1177/02783649231223546},
+  eprint = {2206.14372},
+  archiveprefix = {arXiv},
+  abstract = {Automated vehicles (AV) heavily depend on robust perception systems. Current methods for evaluating vision systems focus mainly on frame-by-frame performance. Such evaluation methods appear to be inadequate in assessing the performance of a perception subsystem when used within an AV. In this paper, we present a logic – referred to as Spatio-Temporal Perception Logic (STPL) – which utilizes both spatial and temporal modalities. STPL enables reasoning over perception data using spatial and temporal operators. One major advantage of STPL is that it facilitates basic sanity checks on the functional performance of the perception system, even without ground-truth data in some cases. We identify a fragment of STPL which is efficiently monitorable offline in polynomial time. Finally, we present a range of specifications for AV perception systems to highlight the types of requirements that can be expressed and analyzed through offline monitoring with STPL.},
 }
 
 @inproceedings{yaghoubi2021risk,
@@ -591,7 +782,11 @@
   organization={IEEE}
 ,
   url = {https://arxiv.org/abs/2112.14912},
-  keywords = {Optimal Planning and Safe Control, Risk and Stochasticity}
+  keywords = {Optimal Planning and Safe Control, Risk and Stochasticity},
+  doi = {10.1109/cdc45484.2021.9683756},
+  eprint = {2112.14912},
+  archiveprefix = {arXiv},
+  abstract = {In this paper, we study Stochastic Control Barrier Functions (SCBFs) to enable the design of probabilistic safe real-time controllers in presence of uncertainties and based on noisy measurements. Our goal is to design controllers that bound the probability of a system failure in finite-time to a given desired value. To that end, we first estimate the system states from the noisy measurements using an Extended Kalman filter, and compute confidence intervals on the filtering errors. Then, we account for filtering errors and derive sufficient conditions on the control input based on the estimated states to bound the probability that the real states of the system enter an unsafe region within a finite time interval. We show that these sufficient conditions are linear constraints on the control input, and, hence, they can be used in tractable optimization problems to achieve safety, in addition to other properties like reachability, and stability. Our approach is evaluated using a simulation of a lane-changing scenario on a highway with dense traffic.},
 }
 
 @inproceedings{balakrishnan2021percemon,
@@ -604,7 +799,11 @@
 ,
   code = {https://github.com/CPS-VIDA/PerceMon},
   url = {https://arxiv.org/pdf/2108.08289.pdf},
-  keywords = {Runtime Verification and Monitoring}
+  keywords = {Runtime Verification and Monitoring},
+  doi = {10.1007/978-3-030-88494-9_18},
+  eprint = {2108.08289},
+  archiveprefix = {arXiv},
+  abstract = {Perception algorithms in autonomous vehicles are vital for the vehicle to understand the semantics of its surroundings, including detection and tracking of objects in the environment. The outputs of these algorithms are in turn used for decision-making in safety-critical scenarios like collision avoidance, and automated emergency braking. Thus, it is crucial to monitor such perception systems at runtime. However, due to the high-level, complex representations of the outputs of perception systems, it is a challenge to test and verify these systems, especially at runtime. In this paper, we present a runtime monitoring tool, PerceMon that can monitor arbitrary specifications in Timed Quality Temporal Logic (TQTL) and its extensions with spatial operators. We integrate the tool with the CARLA autonomous vehicle simulation environment and the ROS middleware platform while monitoring properties on state-of-the-art object detection and tracking algorithms.},
 }
 
 @inproceedings{majd2021safe,
@@ -616,7 +815,11 @@
   organization={IEEE}
 ,
   url = {https://arxiv.org/pdf/2105.01204},
-  keywords = {Optimal Planning and Safe Control}
+  keywords = {Optimal Planning and Safe Control},
+  doi = {10.1109/iros51168.2021.9636406},
+  eprint = {2105.01204},
+  archiveprefix = {arXiv},
+  abstract = {Sampling-based methods such as Rapidly-exploring Random Trees (RRTs) have been widely used for generating motion paths for autonomous mobile systems. In this work, we extend time-based RRTs with Control Barrier Functions (CBFs) to generate, safe motion plans in dynamic environments with many pedestrians. Our framework is based upon a human motion prediction model which is well suited for indoor narrow environments. We demonstrate our approach on a high-fidelity model of the Toyota Human Support Robot navigating in narrow corridors. We show in three scenarios that our proposed online method can navigate safely in the presence of moving agents with unknown dynamics.},
 }
 
 @article{Yang21-CNNReach,
@@ -627,6 +830,9 @@
   doi = {10.48550/arXiv.2106.12074},
   url = {https://arxiv.org/abs/2106.12074},
   keywords = {Learning-based Control and Analysis, Verification and Reachability},
+  eprint = {2106.12074},
+  archiveprefix = {arXiv},
+  abstract = {Deep convolutional neural networks have been widely employed as an effective technique to handle complex and practical problems. However, one of the fundamental problems is the lack of formal methods to analyze their behavior. To address this challenge, we propose an approach to compute the exact reachable sets of a network given an input domain, where the reachable set is represented by the face lattice structure. Besides the computation of reachable sets, our approach is also capable of backtracking to the input domain given an output reachable set. Therefore, a full analysis of a network's behavior can be realized. In addition, an approach for fast analysis is also introduced, which conducts fast computation of reachable sets by considering selected sensitive neurons in each layer. The exact pixel-level reachability analysis method is evaluated on a CNN for the CIFAR10 dataset and compared to related works. The fast analysis method is evaluated over a CNN CIFAR10 dataset and VGG16 architecture for the ImageNet dataset.},
 }
 
 @inproceedings{yang2021reachability,
@@ -638,7 +844,9 @@
 ,
   code = {https://github.com/Shaddadi/veritex},
   url = {papers/HSCC2021.pdf},
-  keywords = {Learning-based Control and Analysis, Verification and Reachability}
+  keywords = {Learning-based Control and Analysis, Verification and Reachability},
+  doi = {10.1145/3447928.3456650},
+  abstract = {Deep Neural Networks (DNNs) are powerful machine learning models for approximating complex functions. In this work, we provide an exact reachability analysis method for DNNs with Rectified Linear Unit (ReLU) activation functions. At its core, our set-based method utilizes a facet-vertex incidence matrix, which represents a complete encoding of the combinatorial structure of convex sets. When a safety violation is detected, our approach provides backtracking which determines the complete input set that caused the safety violation. The performance of our method is evaluated and compared to other state-of-the-art methods by using the ACAS Xu flight controller and other benchmarks.},
 }
 
 @article{yaghoubi2020risk,
@@ -652,7 +860,9 @@
   publisher={IEEE}
 ,
   url = {papers/LCSS2020.pdf},
-  keywords = {Risk and Stochasticity, Optimal Planning and Safe Control}
+  keywords = {Risk and Stochasticity, Optimal Planning and Safe Control},
+  doi = {10.1109/LCSYS.2020.3043287},
+  abstract = {In this letter, we design real-time controllers that react to uncertainties with stochastic characteristics and bound the probability of a failure in finite-time to a given desired value. Stochastic control barrier functions are used to derive sufficient conditions on the control input that bound the probability that the states of the system enter an unsafe region within a finite time. These conditions are combined with reachability conditions and used in an optimization problem to find the required control actions that lead the system to a goal set. We illustrate our theoretical development using a simulation of a lane-changing scenario in a highway with dense traffic.},
 }
 
 @inproceedings{hekmatnejad2020search,
@@ -664,7 +874,11 @@
   organization={IEEE}
 ,
   url = {papers/ITSC2020.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1109/itsc45102.2020.9294489},
+  eprint = {2005.00326},
+  archiveprefix = {arXiv},
+  abstract = {The safety of Automated Vehicles (AV) as Cyber-Physical Systems (CPS) depends on the safety of their consisting modules (software and hardware) and their rigorous integration. Deep Learning is one of the dominant techniques used for perception, prediction, and decision making in AVs. The accuracy of predictions and decision-making is highly dependant on the tests used for training their underlying deep-learning. In this work, we propose a method for screening and classifying simulation-based driving test data to be used for training and testing controllers. Our method is based on monitoring and falsification techniques, which lead to a systematic automated procedure for generating and selecting qualified test data. We used Responsibility Sensitive Safety (RSS) rules as our qualifier specifications to filter out the random tests that do not satisfy the RSS assumptions. Therefore, the remaining tests cover driving scenarios that the controlled vehicle does not respond safely to its environment. Our framework is distributed with the publicly available S-TALIRO and Sim-ATAV tools.},
 }
 
 @inproceedings{yamaguchi2020specification,
@@ -676,7 +890,9 @@
   organization={IEEE}
 ,
   url = {papers/MEMOCODE2020.pdf},
-  keywords = {Runtime Verification and Monitoring}
+  keywords = {Runtime Verification and Monitoring},
+  doi = {10.1109/memocode51338.2020.9315067},
+  abstract = {Verification and validation are vital steps in the development process of autonomous systems such as mobile robots and self-driving vehicles, as they allow reasoning about system safety. In the domain of cyber-physical systems, techniques using formal requirements have been show to enable rigorous mathematical reasoning about system safety through techniques for automatic test generation and performance analysis. In this paper, we show that system-level and subsystem-level requirements can also enable fault localization in autonomous systems that use heterogeneous functional components. However, writing correct formal requirements is challenging and requires a significant investment of time, effort and most importantly, expertise. To address this issue, we propose a specification library for autonomous mobile systems called TLAM (Temporal Logic for Autonomous Mobility). Our contributions are twofold: We provide a library of parametric formal specifications at both the system-level and subsystem-level for typical subsystems in autonomous systems such as those for perception, planning and decision-making. The specification parameters encode the design trade-offs for such components. Second, we introduce a new fault localization technique based on these parametric specifications that identifies the likeliest subsystem that has a fault.},
 }
 
 @inproceedings{date2020application,
@@ -688,7 +904,9 @@
   organization={IEEE}
 ,
   url = {papers/EMSOFT2020.pdf},
-  keywords = {Testing, Falsification, and Specification, Learning-based Control and Analysis}
+  keywords = {Testing, Falsification, and Specification, Learning-based Control and Analysis},
+  doi = {10.1109/emsoft51651.2020.9244013},
+  abstract = {Recent developments in simulation-based testing methods for automotive systems with machine learning components have shown promise. This work in progress paper presents our efforts in applying these methods in the evaluation and development of control and perception systems. Experimental results demonstrate a significant improvement in system performance.},
 }
 
 @inproceedings{cralley2020tltk,
@@ -701,7 +919,9 @@
 ,
   code = {https://bitbucket.org/versyslab/tltk/src/master/},
   url = {papers/RV2020.pdf},
-  keywords = {Runtime Verification and Monitoring, Testing, Falsification, and Specification}
+  keywords = {Runtime Verification and Monitoring, Testing, Falsification, and Specification},
+  doi = {10.1007/978-3-030-60508-7_22},
+  abstract = {This paper presents the Temporal Logic Toolkit (TLTk), a modular falsification tool for signal temporal logic specifications developed in Python and C. At the core of the tool, an algorithm for robustness computation is utilized that supports multi-threaded CPU/GPU computation. The tool enables memory-efficient, parallel, robustness computation of system traces. In addition, the python implementation enables the addition and modification of temporal operators for application-specific scenarios. The performance of the tool is evaluated against state-of-the-art robustness computation engines DP-TaLiRo and Breach on a number of benchmark problems.},
 }
 
 @inproceedings{fainekos2019robustness,
@@ -714,7 +934,9 @@
 ,
   code = {https://sites.google.com/a/asu.edu/s-taliro/s-taliro},
   url = {papers/RV2019.pdf},
-  keywords = {Testing, Falsification, and Specification, Runtime Verification and Monitoring}
+  keywords = {Testing, Falsification, and Specification, Runtime Verification and Monitoring},
+  doi = {10.1007/978-3-030-32079-9_3},
+  abstract = {Logical specifications have enabled formal methods by carefully describing what is correct, desired or expected of a given system. They have been widely used in runtime monitoring and applied to domains ranging from medical devices to information security. In this tutorial, we will present the theory and application of robustness of logical specifications. Rather than evaluate logical formulas to Boolean valuations, robustness interpretations attempt to provide numerical valuations that provide degrees of satisfaction, in addition to true/false valuations to models. Such a valuation can help us distinguish between behaviors that “barely” satisfy a specification to those that satisfy it in a robust manner. We will present and compare various notions of robustness in this tutorial, centered primarily around applications to safety-critical Cyber-Physical Systems (CPS). We will also present key ways in which the robustness notions can be applied to problems such as runtime monitoring, falsification search for finding counterexamples, and mining design parameters for synthesis.},
 }
 
 @inproceedings{dokhanchi2018arch,
@@ -724,7 +946,9 @@
   year={2018}
 ,
   url = {papers/ARCH2018.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.29007/t85q},
+  abstract = {This report presents the outcomes of the 2018 friendly competition in the ARCH workshop for the category of falsification of temporal logic specifications over Cyber-Physical Systems.},
 }
 
 @article{dokhanchi2017formal,
@@ -738,7 +962,11 @@
   publisher={ACM New York, NY, USA}
 ,
   url = {papers/TECS2017.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1145/3147451},
+  eprint = {1607.02549},
+  archiveprefix = {arXiv},
+  abstract = {A framework for the elicitation and debugging of formal specifications for Cyber-Physical Systems is presented. The elicitation of specifications is handled through a graphical interface. Two debugging algorithms are presented. The first checks for erroneous or incomplete temporal logic specifications without considering the system. The second can be utilized for the analysis of reactive requirements with respect to system test traces. The specification debugging framework is applied on a number of formal specifications collected through a user study. The user study establishes that requirement errors are common and that the debugging framework can resolve many insidious specification errors.},
 }
 
 @inproceedings{tuncali2018experience,
@@ -750,7 +978,9 @@
   organization={Springer International Publishing}
 ,
   url = {papers/NFM2018.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1007/978-3-319-77935-5_30},
+  abstract = {In this report, we present our experiences in applying falsification methods over the Unmanned Systems Autonomy Services (UxAS) system. UxAS is a collection of software modules that enables complex mission planning for multiple vehicles. To test the system, we utilized the tool S-TaLiRo to generate mission scenarios for both UxAS and the underlying vehicle simulators, with the goal of finding behaviors which do not meet system specifications.},
 }
 
 @article{nguyen2018mission,
@@ -764,7 +994,9 @@
   publisher={Elsevier}
 ,
   url = {papers/adhs2018.pdf},
-  keywords = {Optimal Planning and Safe Control}
+  keywords = {Optimal Planning and Safe Control},
+  doi = {10.1016/j.ifacol.2018.08.012},
+  abstract = {In this paper, we present extensions to Unmanned Systems Autonomy Services (UxAS) to handle mission specifications that require a synchronization of task execution. UxAS uses Process Algebra (PA) as a formal language to specify mission requirements for unmanned aerial vehicle (UAV) operations. However, the current implementation of PA in UxAS utilizes assigned semantics which does not guarantee the order of task completion and is unable to provide a mission planning required vehicle-synchronization. To enable the capability of UxAS in operating synchronized mission specifications, we introduce a notion of Synchronized Process Algebra (SPA) which extends PA by adding a synchronized composition operator to the syntax of PA. Such an operator allows us to specify the task’s duration and enforce the next task is executed after the previous one has terminated. Moreover, we provide a new service in UxAS, called Temporal Service (TS) to control the flow of the planning process with respect to timing specifications. We apply SPA and TS to specify and operate the mission specification of a forest fire rescue scenario required the synchronized arrivals of multiple UAVs.},
 }
 
 @inproceedings{dokhanchi2017vacuity,
@@ -776,7 +1008,9 @@
   organization={IEEE}
 ,
   url = {papers/CASE2017.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1109/coase.2017.8256286},
+  abstract = {We propose a method to improve the automated test case generation for Metric Temporal Logic (MTL) falsification for Cyber-Physical Systems (CPS). In this work, we focus on request-response MTL specifications. That is, specifications that consist of at least one antecedent and a corresponding consequent. Test case generation is particularly difficult for these specifications since the consequent is only considered if the antecedent is satisfied. Therefore, we propose a method that first targets the antecedent in the specification. We show that our framework can improve upon existing falsification methods on a number of benchmark problems.},
 }
 
 @inproceedings{dokhanchi2017arch,
@@ -786,7 +1020,9 @@
   year={2017}
 ,
   url = {papers/ARCH2017.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.29007/wmf5},
+  abstract = {This report presents some preliminary base results from the 2017 friendly competition in the ARCH workshop for the falsification of temporal logic specifications over Cyber-Physical Systems. The benchmarks are available on the ARCH website. In this report, we present results on a powertrain model developed by Toyota Technical Center which contains a complex automatic air-fuel control subsystem.},
 }
 
 @article{hoxha2017mining,
@@ -798,7 +1034,11 @@
   publisher={Springer}
 ,
   url = {http://rdcu.be/o1h0},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1007/s10009-017-0447-4},
+  eprint = {1512.07956},
+  archiveprefix = {arXiv},
+  abstract = {One of the advantages of adopting a Model Based Development (MBD) process is that it enables testing and verification at early stages of development. However, it is often desirable to not only verify/falsify certain formal system specifications, but also to automatically explore the properties that the system satisfies. In this work, we present a framework that enables property exploration for Cyber-Physical Systems. Namely, given a parametric specification with multiple parameters, our solution can automatically infer the ranges of parameters for which the property does not hold on the system. In this paper, we consider parametric specifications in Metric or Signal Temporal Logic (MTL or STL). Using robust semantics for MTL, the parameter mining problem can be converted into a Pareto optimization problem for which we can provide an approximate solution by utilizing stochastic optimization methods. We include algorithms for the exploration and visualization of multi-parametric specifications. The framework is demonstrated on an industrial size, high-fidelity engine model as well as examples from related literature.},
 }
 
 @inproceedings{dokhanchi2016efficient,
@@ -810,7 +1050,11 @@
   organization={IEEE}
 ,
   url = {papers/Memocode2016_CameraReady.pdf},
-  keywords = {Runtime Verification and Monitoring}
+  keywords = {Runtime Verification and Monitoring},
+  doi = {10.1109/memcod.2016.7797763},
+  eprint = {1612.03140},
+  archiveprefix = {arXiv},
+  abstract = {We provide a dynamic programming algorithm for the monitoring of a fragment of Timed Propositional Temporal Logic (TPTL) specifications. This fragment of TPTL, which is more expressive than Metric Temporal Logic, is characterized by independent time variables which enable the elicitation of complex real-time requirements. For this fragment, we provide an efficient polynomial time algorithm for off-line monitoring of finite traces. Finally, we provide experimental results on a prototype implementation of our tool in order to demonstrate the feasibility of using our tool in practical applications.},
 }
 
 @inproceedings{hoxha2016pareto,
@@ -820,7 +1064,8 @@
   year={2016}
 ,
   url = {papers/MTCPS16_1.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  abstract = {One of the advantages of adopting a Model Based Development (MBD) process is that it enables testing and verification at early stages of development. However, it is often desirable to not only verify/falsify certain formal system specifications, but also to automatically explore the properties that the system satisfies. In this work, we present algorithms that enable the temporal logic property exploration for Cyber-Physical Systems. Namely, given a parametric specification in Parametric Metric Temporal Logic (PMTL) with multiple state and/or timing parameters, our solution can automatically infer the set of parameters for which the property does not hold on the system. Such an exploration framework would be of great value to the practitioner. The benefits are twofold. One, it allows for the analysis and development of specifications. In many cases, system requirements are not well formalized by the initial system design stages. Two, it allows for the analysis and exploration of system behavior. If a specification can be falsified, then it is natural to inquire for the range of parameter values that cause falsification. That is, in many cases, the system design may not be modified, but the guarantees provided should be updated. In the case of single parameter mining, the solution of the problem is a one dimensional interval. On the other hand, in the case of specifications with multiple parameters, finding a solution to the problem becomes more challenging since the optimization problem is converted to a multi-objective optimization problem where the goal is to determine the Pareto front. To solve this problem, we present a method for effective one-sided exploration of the Pareto front and provide a visualization method for the analysis of parameters.},
 }
 
 @article{dokhanchi2016mitl,
@@ -833,7 +1078,9 @@
   publisher={Open Publishing Association}
 ,
   url = {papers/MTCPS16_2.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.4204/eptcs.232.4},
+  abstract = {A framework for the debugging of formal specifications for Cyber-Physical Systems is presented. Two debugging algorithms are presented. The first checks for erroneous or incomplete temporal logic specifications without considering the system. The second can be utilized for the analysis of reactive requirements with respect to system test traces. The specification debugging framework is applied on a number of formal specifications collected through a user study. The user study establishes that requirement errors are common and that the debugging framework can resolve many insidious specification errors.},
 }
 
 @inproceedings{hoxha2016planning,
@@ -845,7 +1092,8 @@
   year={2016}
 ,
   url = {papers/PlanHS16.pdf},
-  keywords = {Optimal Planning and Safe Control, Runtime Verification and Monitoring}
+  keywords = {Optimal Planning and Safe Control, Runtime Verification and Monitoring},
+  abstract = {We present a framework that enables online planning for robotic systems in dynamic environments. The PLANrm framework presented in this work utilizes the theory of robustness and monitoring of Metric Temporal Logic (MTL) specifications to inspect and modify available plans to both avoid obstacles and satisfy specifications in a dynamic environment. The use of MTL allows the practitioner to set complex event and timing based specifications that need to be satisfied in the execution of the plan. The monitoring algorithm inspects the possible paths in a bounded window and selects and adjusts a path to satisfy the specifications. In this paper, we present initial results on the framework and an extended summary of the algorithmic results. The approach is illustrated using a running example of a car-like model with a number of MTL specifications.},
 }
 
 @inproceedings{dokhanchi2015metric,
@@ -857,7 +1105,9 @@
   organization={IEEE}
 ,
   url = {papers/memocode2015.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1109/memcod.2015.7340472},
+  abstract = {In general, system testing and verification should be conducted with respect to formal specifications. However, the development of formal specifications is a challenging and error prone task, even for experts. This is especially true when considering complex spatio-temporal requirements in real-time embedded systems, mixed-signal circuits, or more generally, software-controlled physical systems. In this work, we present a framework for the elicitation and debugging of formal specifications. The elicitation of formal specifications is handled through a graphical user interface. The debugging algorithm checks inconsistent and wrong specifications. Namely, it detects validity, redundancy and vacuity issues in formal specifications developed in a fragment of Metric Interval Temporal Logic (MITL). The algorithm informs system engineers on any issues in their specifications. This improves the specification elicitation process and, ultimately, the testing and verification process. Finally, we present experimental results on specifications that typically appear in Cyber Physical Systems (CPS) applications. Application of our specification debugging tool on user derived requirements shows that the aforementioned issues are common. Therefore, the algorithm can help developers to correct their specifications and avoid wasted effort on checking incorrect requirements.},
 }
 
 @inproceedings{hoxha2015vispec,
@@ -869,7 +1119,11 @@
   organization={IEEE}
 ,
   url = {papers/iros2015.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1109/iros.2015.7353863},
+  eprint = {1508.00618},
+  archiveprefix = {arXiv},
+  abstract = {One of the main barriers preventing widespread use of formal methods is the elicitation of formal specifications. Formal specifications facilitate the testing and verification process for safety critical robotic systems. However, handling the intricacies of formal languages is difficult and requires a high level of expertise in formal logics that many system developers do not have. In this work, we present a graphical tool designed for the development and visualization of formal specifications by people that do not have training in formal logic. The tool enables users to develop specifications using a graphical formalism which is then automatically translated to Metric Temporal Logic (MTL). In order to evaluate the effectiveness of our tool, we have also designed and conducted a usability study with cohorts from the academic student community and industry. Our results indicate that both groups were able to define formal requirements with high levels of accuracy. Finally, we present applications of our tool for defining specifications for operation of robotic surgery and autonomous quadcopter safe operation.},
 }
 
 @inproceedings{hoxha2014towards,
@@ -880,7 +1134,8 @@
   organization={sn}
 ,
   url = {papers/DIFTS2014.pdf},
-  keywords = {Testing, Falsification, and Specification, Runtime Verification and Monitoring}
+  keywords = {Testing, Falsification, and Specification, Runtime Verification and Monitoring},
+  abstract = {One of the main challenges in software development for safety-critical Cyber-Physical Systems (CPS) is in achieving a certain level of confidence in the system correctness and robustness. In order to perform formal monitoring, testing and verification of CPS, the fully modular tool S-TaLiRo is presented. The tool is designed for seamless integration with the Model Based Design (MBD) process in Matlab/Simulink™. S-TaLiRo performs robustness guided Metric Temporal Logic (MTL) testing and monitoring. Since writing specifications in MTL is an error prone task that requires expert temporal logic users, a graphical formalism for the development and visualization of specifications is presented. The article provides an up-to-date overview of S-TaLiRo. It includes a discussion on the benefits of the fully modular architecture and the challenges encountered in its development.},
 }
 
 @inproceedings{dokhanchi2014line,
@@ -892,7 +1147,11 @@
   organization={Springer International Publishing Cham}
 ,
   url = {papers/rv2014tech.pdf},
-  keywords = {Runtime Verification and Monitoring}
+  keywords = {Runtime Verification and Monitoring},
+  doi = {10.1007/978-3-319-11164-3_19},
+  eprint = {1408.0045},
+  archiveprefix = {arXiv},
+  abstract = {In this paper, we provide a Dynamic Programming algorithm for on-line monitoring of the state robustness of Metric Temporal Logic specifications with past time operators. We compute the robustness of MTL with unbounded past and bounded future temporal operators MTL over sampled traces of Cyber-Physical Systems. We implemented our tool in Matlab as a Simulink block that can be used in any Simulink model. We experimentally demonstrate that the overhead of the MTL robustness monitoring is acceptable for certain classes of practical specifications.},
 }
 
 @article{abbas2014conformance,
@@ -902,7 +1161,11 @@
   year={2014}
 ,
   url = {http://arxiv.org/abs/1401.5200},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.48550/arXiv.1401.5200},
+  eprint = {1401.5200},
+  archiveprefix = {arXiv},
+  abstract = {In Model-Based Design of Cyber-Physical Systems (CPS), it is often desirable to develop several models of varying fidelity. Models of different fidelity levels can enable mathematical analysis of the model, control synthesis, faster simulation etc. Furthermore, when (automatically or manually) transitioning from a model to its implementation on an actual computational platform, then again two different versions of the same system are being developed. In all previous cases, it is necessary to define a rigorous notion of conformance between different models and between models and their implementations. This paper argues that conformance should be a measure of distance between systems. Albeit a range of theoretical distance notions exists, a way to compute such distances for industrial size systems and models has not been proposed yet. This paper addresses exactly this problem. A universal notion of conformance as closeness between systems is rigorously defined, and evidence is presented that this implies a number of other application-dependent conformance notions. An algorithm for detecting that two systems are not conformant is then proposed, which uses existing proven tools. A method is also proposed to measure the degree of conformance between two systems. The results are demonstrated on a range of models.},
 }
 
 @inproceedings{iccps2014wip,
@@ -912,6 +1175,8 @@
   year = {2014},
   url = {papers/iccps2014wip.pdf},
   keywords = {Testing, Falsification, and Specification},
+  doi = {10.1109/iccps.2014.6843724},
+  abstract = {In a typical Model-Based Design (MBD) process for Cyber-Physical Systems, an initial ‘simple’ Model is successively refined and made more accurate and complex; then it is implemented on a real-time computational platform, and further modified to yield an Implementation. The goal is to produce a system that satisfies a formal specification Φ. This successive refinement raises the question of how “close” are the “simple” Model and the “complex” Implementation. Answering this question is important because it is not always possible to verify formally that the Implementation satisfies the specification Φ. Moreover, even if the Implementation satisfies Φ, it will have unspecified behavior which might exhibit bugs. By quantifying the ‘closeness’ between Model and Implementation, our level of confidence in the Implementation derives from our confidence in the Model, and the fact that the Model satisfies Φ.},
 }
 
 @inproceedings{abbas2014robustness,
@@ -924,7 +1189,9 @@
 ,
   award = {Finalist for Best Student Paper Award},
   url = {papers/Cyber2014.pdf},
-  keywords = {Testing, Falsification, and Specification, Risk and Stochasticity}
+  keywords = {Testing, Falsification, and Specification, Risk and Stochasticity},
+  doi = {10.1109/cyber.2014.6917426},
+  abstract = {We present a framework for automatic specification-guided testing for Stochastic Cyber-Physical Systems (SCPS). The framework utilizes the theory of robustness of Metric Temporal Logic (MTL) specifications to quantify how robustly an SCPS satisfies a specification in MTL. The goal of the testing framework is to detect system operating conditions that cause the system to exhibit the worst expected specification robustness. The resulting expected robustness minimization problem is solved using Markov chain Monte Carlo algorithms. This also allows us to use finite-time guarantees, which quantify the quality of the solution after a finite number of simulations. In a Model-Based Design (MBD) process, our framework can be combined with Statistical Model Checking (SMC). Finally, we present a case study on a high fidelity engine model where the goal is to verify the air-to-fuel ratio problem.},
 }
 
 @inproceedings{hoxha2014benchmarks,
@@ -934,7 +1201,9 @@
   year={2014}
 ,
   url = {papers/arch2014bench.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.29007/xwrs},
+  abstract = {We propose to standardize two Matlab/Simulink models of automotive systems as benchmark problems for hybrid system verification. Both models can be simulated quickly, making them ideal for testing-based verification methods that require a significant number of system output trajectories. One of the benchmarks is the Automatic Transmission model, which is deterministic. The other benchmark is the Fault-Tolerant Fuel Control System, which exhibits stochastic behavior. Our benchmark standardization defines a number of Metric Temporal Logic requirements that must be satisfied by the models.},
 }
 
 @article{hoxha2014using,
@@ -944,7 +1213,9 @@
   year={2014}
 ,
   url = {papers/arch2014exp.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.29007/kwp3},
+  abstract = {In Model Based Development (MBD) of embedded systems, it is often desirable to verify or falsify certain formal specifications. In some cases it is also desirable to find the range of specification parameters for which the specification does not hold on the system. We illustrate these methods on a challenge problem from the automotive industry on a high-fidelity, industrial scale engine model.},
 }
 
 @inproceedings{hoxhasystem,
@@ -953,7 +1224,8 @@
   booktitle={ACM International Conference on Hybrid Systems: Computation and Control (HSCC), 2014},
   year={2014},
   url = {papers/hscc2014.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  abstract = {In this demo, we will demonstrate the latest features of S-TaLiRo, a modular software tool that provides various methods of testing and verification of hybrid systems.},
 }
 
 @inproceedings{yang2012querying,
@@ -965,5 +1237,7 @@
   organization={Springer}
 ,
   url = {papers/ictss2012.pdf},
-  keywords = {Testing, Falsification, and Specification}
+  keywords = {Testing, Falsification, and Specification},
+  doi = {10.1007/978-3-642-34691-0_11},
+  abstract = {In Model Based Development (MBD) of embedded systems, it is often desirable to not only verify/falsify certain formal system specifications, but also to automatically explore the properties that the system satisfies. Namely, given a parametric specification, we would like to automatically infer the ranges of parameters for which the property holds/does not hold on the system. In this paper, we consider parametric specifications in Metric Temporal Logic (MTL). Using robust semantics for MTL, the parameter estimation problem can be converted into an optimization problem which can be solved by utilizing stochastic optimization methods. The framework is demonstrated on some examples from the literature.},
 }

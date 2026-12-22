@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import bibtex from 'bibtex-parse-js';
 import ts from 'typescript';
 
@@ -7,7 +7,7 @@ import ts from 'typescript';
 // every entry and its canonical URL without running scripts or clicking buttons.
 const source = await readFile('src/lib/publication-utils.ts', 'utf8');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } });
-const { publicationRecord, publicationJsonLd, publicationsMarkdown } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+const { SITE_URL, publicationHostedPdf, publicationRecord, publicationJsonLd, publicationsMarkdown } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 const entries = bibtex.toJSON(await readFile('public/publications.bib', 'utf8'))
   .sort((a, b) => Number(b.entryTags.year || 0) - Number(a.entryTags.year || 0));
 const records = JSON.parse(await readFile('out/publications.json', 'utf8'));
@@ -38,6 +38,14 @@ for (const entry of entries) {
   assert.deepEqual(citationValues('citation_title'), [escapeHtml(record.title)]);
   assert.deepEqual(citationValues('citation_author'), record.authors.map(escapeHtml));
   assert.deepEqual(citationValues('citation_publication_date'), record.year ? [record.year] : []);
+  assert.deepEqual(citationValues('citation_doi'), record.doi ? [record.doi] : []);
+  const hostedPdf = publicationHostedPdf(entry);
+  assert.deepEqual(citationValues('citation_pdf_url'), hostedPdf ? [`${SITE_URL}${hostedPdf.path}`] : []);
+  if (hostedPdf) {
+    const { size } = await stat(`out${hostedPdf.path}`);
+    assert.ok(size > 0 && size <= 5_000_000, `${hostedPdf.source} is ${size} bytes; Google Scholar indexes PDFs up to 5 MB`);
+  }
+  if (record.abstract) assert.ok(visible.includes(escapeHtml(record.abstract)), `${entry.citationKey} missing abstract`);
   if (record.type === 'preprint') {
     assert.deepEqual(citationValues('citation_journal_title'), []);
     assert.deepEqual(citationValues('citation_conference_title'), []);
