@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { FaGithub, FaLinkedin, FaSitemap } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -115,15 +115,15 @@ const ProfileHeader = () => {
             </div>
 
             <div className="col-span-full flex flex-wrap items-center gap-x-2 md:gap-x-4">
-              <div className="flex items-center gap-4 text-sm font-semibold text-white md:text-base">
+              <div className="flex items-center gap-2 text-sm font-semibold text-white min-[360px]:gap-4 md:text-base">
                 <Link href="/cv/" className="inline-flex min-h-11 items-center underline decoration-white/45 underline-offset-4 hover:decoration-white">CV</Link>
                 <a href="https://scholar.google.com/citations?user=kK7LubkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline decoration-white/45 underline-offset-4 hover:decoration-white">Google Scholar</a>
+                <Link href="/genealogy/" className="inline-flex min-h-11 items-center underline decoration-white/45 underline-offset-4 hover:decoration-white">Academic genealogy</Link>
               </div>
-              <div className="flex items-center border-l border-white/30 pl-2 md:pl-4">
+              <div className="-ml-2.5 flex items-center md:-ml-3.5 lg:ml-0 lg:border-l lg:border-white/30 lg:pl-4">
                 <SocialLink href="https://github.com/bardhh" icon={<FaGithub />} label="GitHub" />
                 <SocialLink href="https://www.linkedin.com/in/bardhhoxha" icon={<FaLinkedin />} label="LinkedIn" />
                 <SocialLink href="https://x.com/bardhhoxha" icon={<FaXTwitter />} label="X (Twitter)" />
-                <Link href="/genealogy/" className="grid size-9 place-items-center rounded-md text-base text-white/80 hover:bg-white/10 hover:text-white md:size-11" aria-label="Academic genealogy" title="Academic genealogy"><FaSitemap aria-hidden="true" /></Link>
               </div>
             </div>
           </div>
