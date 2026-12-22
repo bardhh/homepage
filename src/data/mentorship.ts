@@ -1,13 +1,15 @@
 export type Resident = {
   name: string;
-  profileUrl: string;
+  /** Name used on publications, when it differs from the displayed name. */
+  creditedAs?: string;
+  profileUrl?: string;
   yearEvidence?: { estimated?: boolean; url: string; label: string };
   university?: string;
   topic?: string;
 };
 
 type ResidencyGroup = {
-  year: number;
+  year: number | string;
   residents: Resident[];
 };
 
@@ -91,3 +93,12 @@ export const residencyGroups: ResidencyGroup[] = [
     ],
   },
 ];
+
+/** Students mentored as faculty at Southern Illinois University, 2017 – 2020. */
+export const siuGroup: ResidencyGroup = {
+  year: 'SIU',
+  residents: [
+    { name: 'Ourania Spantidi', profileUrl: 'https://sites.google.com/view/ouraniaspantidi/home', university: 'Southern Illinois University', topic: 'Parallel robustness computation for temporal logic specifications' },
+    { name: 'Kole Cralley', creditedAs: 'Joseph Cralley', university: 'Southern Illinois University', topic: 'Parallel robustness computation for temporal logic specifications' },
+  ],
+};

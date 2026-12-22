@@ -1,4 +1,4 @@
-import { residencyGroups, type Resident } from '@/data/mentorship';
+import { residencyGroups, siuGroup, type Resident } from '@/data/mentorship';
 import { patentsByInventor } from '@/data/patents';
 import type { Publication } from '@/lib/bibtex';
 import { matchesContributor, publicationAuthors } from '@/lib/publication-utils';
@@ -6,17 +6,17 @@ import { matchesContributor, publicationAuthors } from '@/lib/publication-utils'
 const linkStyle = 'text-blue-700 underline decoration-blue-400/50 underline-offset-2 dark:text-blue-300';
 
 function ResidentInfo({ resident, authors }: { resident: Resident; authors: string[] }) {
-  const { topic, profileUrl, name } = resident;
+  const { topic, profileUrl, name, creditedAs = name } = resident;
   return (
     <div className="space-y-0.5 text-sm text-slate-600 dark:text-slate-400">
       {topic && <p>{topic}</p>}
       <div className="flex flex-wrap gap-x-3">
-        <a className={linkStyle} href={profileUrl} aria-label={`Website for ${name}`}>
+        {profileUrl && <a className={linkStyle} href={profileUrl} aria-label={`Website for ${name}`}>
           <span className="cv-website-label">Website</span>
           <span className="cv-website-address hidden">{profileUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
-        </a>
-        {authors.some(author => matchesContributor(author, name)) && (
-          <a className={linkStyle} href={`/?q=${encodeURIComponent(name)}#publications`} aria-label={`Papers by ${name}`}>Papers</a>
+        </a>}
+        {authors.some(author => matchesContributor(author, creditedAs)) && (
+          <a className={linkStyle} href={`/?q=${encodeURIComponent(creditedAs)}#publications`} aria-label={`Papers by ${name}`}>Papers</a>
         )}
         {patentsByInventor(name).length > 0 && (
           <a className={linkStyle} href={`/?inventor=${encodeURIComponent(name)}#patents`} aria-label={`Patents by ${name}`}>Patents</a>
@@ -30,7 +30,7 @@ export function ResidentList({ compact = false, publications }: { compact?: bool
   const authors = [...new Set(publications.flatMap(pub => publicationAuthors(pub.entryTags.author)))];
   return (
     <div className={compact ? 'glass-card divide-y divide-slate-300/40 rounded-lg px-4 text-sm dark:divide-slate-600/40' : 'space-y-4'}>
-      {residencyGroups.map(({ year, residents }) => (
+      {[...residencyGroups, siuGroup].map(({ year, residents }) => (
         <div key={year} className={`grid gap-x-4 sm:grid-cols-[4rem_1fr] ${compact ? 'py-2' : ''}`}>
           <h3 className="font-semibold tabular-nums text-slate-600 dark:text-slate-400">{year}</h3>
           <ul className={compact ? 'grid gap-x-4 sm:grid-cols-2' : 'space-y-1.5'}>
@@ -69,7 +69,7 @@ export default function ResearchMentorship({ publications }: { publications: Pub
     <section id="mentorship" tabIndex={-1} aria-labelledby="mentorship-title" className="scroll-mt-24">
       <div className="mb-3">
         <h2 id="mentorship-title" className="profile-title">Mentorship</h2>
-        <p className="mt-1 text-sm text-[var(--muted)]">Graduate researchers I have had the opportunity to mentor and co-mentor at TRINA.</p>
+        <p className="mt-1 text-sm text-[var(--muted)]">Researchers I have had the opportunity to mentor and co-mentor at TRINA and Southern Illinois University (SIU).</p>
       </div>
       <ResidentList compact publications={publications} />
       <a href="/genealogy/" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-medium text-[var(--link)] underline-offset-4 hover:underline">
